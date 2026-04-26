@@ -341,48 +341,47 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6">
-        <div class="max-w-5xl mx-auto rounded-[3rem] glass p-10 md:p-20 border border-blue-500/10 relative overflow-hidden">
-            <!-- Decorative circle -->
+<section id="contact" class="py-12 md:py-24 px-4 md:px-6">
+        <div class="max-w-5xl mx-auto rounded-[2rem] md:rounded-[3rem] glass p-6 md:p-12 lg:p-20 border border-blue-500/10 relative overflow-hidden">
             <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
             
-            <div class="grid md:grid-cols-2 gap-16 items-center relative z-10 text-right">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative z-10 text-right">
+                
                 <div>
-                    <h2 class="text-5xl font-bold mb-8 italic tracking-tighter">لنتعاون معاً</h2>
-                    <p class="text-slate-400 mb-10 text-lg leading-relaxed">أنا متاح حالياً للمشاريع الجديدة. أرسل لي تفاصيل فكرتك وسأقوم بتحويلها إلى واقع رقمي.</p>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-8 italic tracking-tighter">لنتعاون معاً</h2>
+                    <p class="text-slate-400 mb-8 text-sm md:text-lg leading-relaxed">أنا متاح حالياً للمشاريع الجديدة. أرسل لي تفاصيل فكرتك وسأقوم بتحويلها إلى واقع رقمي.</p>
                     
                     <div class="space-y-8">
-                        <div class="flex items-center gap-6">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-600/10 flex items-center justify-center text-blue-500 border border-blue-500/20">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <div class="flex items-center gap-4 md:gap-6">
+                            <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-blue-600/10 flex items-center justify-center text-blue-500 border border-blue-500/20 shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                             </div>
-                            <div>
-                                <div class="text-xs text-slate-500 uppercase font-bold tracking-widest mb-1">البريد الإلكتروني</div>
-                                <div class="font-bold text-lg">fayeqabumaraq@gmail.com</div>
+                            <div class="overflow-hidden">
+                                <div class="text-[10px] md:text-xs text-slate-500 uppercase font-bold tracking-widest mb-1">البريد الإلكتروني</div>
+                                <div class="font-bold text-sm md:text-lg truncate">fayeqabumaraq@gmail.com</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-<form action="https://formspree.io/f/mjgjznae" method="POST" class="space-y-5" id="contact-form">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input type="text" name="name" placeholder="الاسم" required class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white">
-        <input type="email" name="email" placeholder="البريد" required class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white">
-    </div>
-    <textarea rows="5" name="message" placeholder="أخبرني عن مشروعك القادم..." required class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white"></textarea>
-    
-    <input type="text" name="_gotcha" style="display:none" />
-    
-    <button type="submit" class="w-full py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold transition-all transform active:scale-95 shadow-xl shadow-blue-600/30 flex items-center justify-center gap-3">
-        إرسال الطلب الآن
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-    </button>
-    <p id="form-status" class="text-sm text-center mt-2 hidden text-emerald-400">تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.</p>
-</form>
+                <form action="https://formspree.io/f/mjgjznae" method="POST" class="space-y-4 md:space-y-5" id="contact-form">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" name="name" placeholder="الاسم" required class="w-full px-5 py-3 md:px-6 md:py-4 bg-white/5 border border-white/10 rounded-xl md:rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white text-sm md:text-base">
+                        <input type="email" name="email" placeholder="البريد" required class="w-full px-5 py-3 md:px-6 md:py-4 bg-white/5 border border-white/10 rounded-xl md:rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white text-sm md:text-base">
+                    </div>
+                    <textarea rows="5" name="message" placeholder="أخبرني عن مشروعك القادم..." required class="w-full px-5 py-3 md:px-6 md:py-4 bg-white/5 border border-white/10 rounded-xl md:rounded-2xl focus:border-blue-500 outline-none transition-all placeholder:text-slate-600 text-white text-sm md:text-base"></textarea>
+                    
+                    <input type="text" name="_gotcha" style="display:none" />
+                    
+                    <button type="submit" class="w-full py-4 md:py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl md:rounded-2xl font-bold transition-all transform active:scale-95 shadow-lg md:shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 md:gap-3 text-sm md:text-base">
+                        إرسال الطلب الآن
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <p id="form-status" class="text-sm text-center mt-2 hidden text-emerald-400">تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.</p>
+                </form>
             </div>
         </div>
     </section>
-
     <!-- Footer -->
     <footer class="py-16 border-t border-white/5 bg-[#08080a]">
         <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
