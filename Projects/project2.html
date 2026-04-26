@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المشروع | منصة مختبر أسنان رقمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .hero-gradient { background: radial-gradient(circle at 50% -20%, rgba(147, 51, 234, 0.15) 0%, transparent 70%); } /* تم تغيير لون التوهج للبنفسجي */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#0a0a0c] text-slate-200 antialiased selection:bg-purple-500/30 overflow-x-hidden">
+
+    <!-- Navbar Minimal -->
+    <nav class="w-full z-[60] border-b border-white/5 py-6 bg-[#0a0a0c]/90 backdrop-blur-md sticky top-0">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div class="text-xl font-bold bg-gradient-to-l from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                فايق أبو مرق
+            </div>
+            
+            <a href="../index.html" class="flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white transition-colors group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transform group-hover:translate-x-1 transition-transform">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                العودة للمعرض
+            </a>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <header class="pt-16 pb-12 px-6 hero-gradient relative">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center gap-2 mb-6">
+                <span class="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-500 rounded border border-purple-500/20 tracking-widest uppercase">Healthcare</span>
+                <span class="text-[10px] font-bold px-2 py-1 bg-emerald-500/10 text-emerald-500 rounded border border-emerald-500/20 tracking-widest uppercase">Backend</span>
+                <span class="text-[10px] font-bold px-2 py-1 bg-blue-500/10 text-blue-500 rounded border border-blue-500/20 tracking-widest uppercase">Frontend</span>
+                <span class="text-[10px] font-bold px-2 py-1 bg-orange-500/10 text-orange-500 rounded border border-orange-500/20 tracking-widest uppercase">Laravel</span>
+                <span class="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-500 rounded border border-purple-500/20 tracking-widest uppercase">Full Stack</span> 
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                منصة مختبر أسنان رقمي (لازورد)
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-400 text-lg leading-relaxed">
+                نظام رقمي متطور لإدارة مختبرات الأسنان، يسهل التواصل بين أطباء الأسنان والفنيين، ويتيح تتبع حالات التركيبات السنية وإدارتها بدقة.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <section class="pb-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Video Presentation -->
+            <div class="w-full max-w-5xl mx-auto mb-16 shadow-[0_0_50px_-15px_rgba(147,51,234,0.2)] rounded-[1.5rem]">
+                <div class="glass p-2 border border-white/10 rounded-[1.5rem]">
+                    <div class="w-full aspect-video overflow-hidden rounded-xl bg-[#0a0a0c]">
+                        <iframe 
+                            class="w-full h-full" 
+                            src="https://www.youtube.com/embed/PBfGGffE7VU?autoplay=0&rel=0" 
+                            title="عرض مشروع مختبر الأسنان" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid (2 Columns: Main Info + Sidebar) -->
+            <div class="grid lg:grid-cols-3 gap-12 items-start">
+                
+                <!-- Main Project Details -->
+                <div class="lg:col-span-2 space-y-12">
+                    
+                    <!-- Overview -->
+                    <div>
+                        <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                            <div class="w-2 h-8 bg-purple-600 rounded-full"></div>
+                            نظرة عامة على المشروع
+                        </h2>
+                        <p class="text-slate-400 leading-relaxed text-lg">
+                            منصة "لازورد" هي حل رقمي متكامل مصمم خصيصاً لمختبرات الأسنان. تهدف المنصة إلى أتمتة دورة العمل (Workflow) بداية من استلام الطلب من طبيب الأسنان، مروراً بمراحل التصنيع المختلفة، وحتى التسليم النهائي للتركيبة السنية.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed text-lg mt-4">
+                            تم التركيز بشكل كبير على تجربة المستخدم (UI/UX) لضمان سهولة الاستخدام للكادر الطبي والفني، مع توفير واجهات نظيفة وعصرية تعرض البيانات المعقدة بشكل مبسط وسهل القراءة.
+                        </p>
+                    </div>
+
+                    <!-- Features -->
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                            <div class="w-2 h-8 bg-emerald-600 rounded-full"></div>
+                            المميزات الرئيسية
+                        </h2>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1">إدارة الحالات (Cases)</h4>
+                                    <p class="text-sm text-slate-400">تتبع دقيق لكل تركيبة سنية ومرحلة تصنيعها وحالتها الحالية.</p>
+                                </div>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1">لوحة تحكم تفاعلية</h4>
+                                    <p class="text-sm text-slate-400">إحصائيات وتقارير شاملة عن أداء المختبر والمبيعات والمهام اليومية.</p>
+                                </div>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1">نظام تواصل متكامل</h4>
+                                    <p class="text-sm text-slate-400">تسهيل المراسلات وإضافة الملاحظات بين الطبيب والمختبر لتقليل الأخطاء.</p>
+                                </div>
+                            </div>
+                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1">مدونة طبية</h4>
+                                    <p class="text-sm text-slate-400">قسم ديناميكي مخصص لنشر المقالات والتحديثات والنصائح الطبية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Gallery -->
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                            <div class="w-2 h-8 bg-purple-600 rounded-full"></div>
+                            لقطات من المشروع
+                        </h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- تم تعديل مسار الصورة ليكون laz.png -->
+                            <div class="h-48 rounded-2xl overflow-hidden glass border border-white/10 group cursor-pointer relative" onclick="openModal('../img/laz.png')">
+                                <img src="../img/laz.png" alt="لقطة شاشة 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                    <span class="text-white font-medium text-sm border border-white/30 px-4 py-2 rounded-lg backdrop-blur-sm">تكبير الصورة</span>
+                                </div>
+                            </div>
+                            <div class="h-48 rounded-2xl overflow-hidden glass border border-white/10 group cursor-pointer relative" onclick="openModal('../img/laz.png')">
+                                <img src="../img/laz.png" alt="لقطة شاشة 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                                    <span class="text-white font-medium text-sm border border-white/30 px-4 py-2 rounded-lg backdrop-blur-sm">تكبير الصورة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar Details -->
+                <div class="lg:col-span-1">
+                    <div class="glass rounded-[2rem] p-8 border border-white/5 sticky top-28">
+                        <h3 class="text-xl font-bold mb-6">بطاقة المشروع</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Info item -->
+                            <div class="border-b border-white/5 pb-4">
+                                <div class="text-slate-500 text-xs mb-1 flex items-center gap-2">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                    دوري في المشروع
+                                </div>
+                                <div class="font-bold text-white">Full-Stack Developer</div>
+                            </div>
+                            
+                            <!-- Info item -->
+                            <div class="border-b border-white/5 pb-4">
+                                <div class="text-slate-500 text-xs mb-1 flex items-center gap-2">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                    المدة الزمنية
+                                </div>
+                                <div class="font-bold text-white">4 أسابيع</div>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="pb-4">
+                                <div class="text-slate-500 text-xs mb-3 flex items-center gap-2">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    التقنيات المستخدمة
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Vue.js</span>
+                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Laravel</span>
+                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Figma</span>
+                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Tailwind CSS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="mt-8 flex flex-col gap-3">
+                            <a href="https://youtu.be/PBfGGffE7VU" target="_blank" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold flex justify-center items-center gap-2 transition-all shadow-lg shadow-purple-600/20">
+                                مشاهدة العرض الحي (Demo)
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                            <a href="#" class="w-full py-4 bg-white/5 hover:bg-white/10 text-white rounded-xl font-bold flex justify-center items-center gap-2 transition-all border border-white/10">
+                                استعراض الكود (GitHub)
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action (Next Project) -->
+    <section class="py-20 border-t border-white/5 bg-[#08080a]">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">هل تبحث عن بناء منصة مشابهة؟</h2>
+            <p class="text-slate-400 mb-8">دعنا نتحدث عن فكرتك ونحولها إلى مشروع حقيقي متكامل باستخدام أحدث تقنيات الويب.</p>
+            <a href="portfolio.html#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-black hover:bg-slate-200 rounded-full font-bold transition-all transform hover:scale-105">
+                تواصل معي الآن
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 bg-[#0a0a0c]">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
+            بُني بكل حب في غزة - خريج UCAS &copy; 2024
+        </div>
+    </footer>
+
+    <!-- Modal تكبير الصورة -->
+    <div id="image-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-sm transition-opacity opacity-0 duration-300 cursor-pointer" id="modal-backdrop" onclick="closeModal()"></div>
+        
+        <div class="relative z-10 max-w-5xl w-full px-6 flex flex-col items-center justify-center transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <button onclick="closeModal()" class="absolute -top-14 right-6 md:-top-4 md:-right-4 w-12 h-12 bg-white/10 hover:bg-red-500 text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-md border border-white/20 z-20 shadow-xl cursor-pointer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <img id="modal-img" src="" alt="تكبير" class="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10">
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('image-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+        const modalImg = document.getElementById('modal-img');
+
+        function openModal(src) {
+            if(!modal || !modalImg) return;
+            
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalBackdrop.classList.add('opacity-100');
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            if(!modal) return;
+            
+            modalBackdrop.classList.remove('opacity-100');
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = ''; 
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
