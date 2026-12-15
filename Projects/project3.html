@@ -1,299 +1,164 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تفاصيل المشروع | نظام إدارة متاجر إلكترونيات</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .hero-gradient { background: radial-gradient(circle at 50% -20%, rgba(16, 185, 129, 0.15) 0%, transparent 70%); } /* تم تغيير لون التوهج للأخضر الزمردي */
-        html { scroll-behavior: smooth; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاصيل المشروع | نظام إدارة متاجر إلكترونيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#131316;--ink:#f5efe4;--mute:#9b958a;--gold:#d4af6a;--gold2:rgba(212,175,106,.12);--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,1,.36,1);--sh:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}::selection{background:var(--gold);color:#000}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+#progress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--gold);transform-origin:right;transform:scaleX(0);z-index:95}
+
+nav{position:fixed;top:16px;right:0;left:0;z-index:60;display:flex;justify-content:center;padding:0 16px}
+.pill{display:flex;align-items:center;gap:40px;background:rgba(19,19,22,.8);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:10px 14px 10px 22px;box-shadow:var(--sh)}
+.logo{font-weight:700;font-size:18px}.logo i{color:var(--gold);font-style:normal}
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;font-size:14px;color:var(--mute);background:var(--gold2);transition:.3s}
+.back:hover{background:var(--gold);color:#000}.back svg{transition:transform .3s}.back:hover svg{transform:translateX(3px)}
+
+header{position:relative;padding:150px 0 60px;text-align:center;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 380px at 50% 0,rgba(212,175,106,.16),transparent 70%);pointer-events:none}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 65%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 65%);opacity:.6;pointer-events:none}
+header .wrap{position:relative;z-index:2}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tags span{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:99px;background:var(--gold2);color:var(--gold);border:1px solid rgba(212,175,106,.25)}
+h1{font-size:clamp(36px,5.4vw,68px);line-height:1.2;font-weight:700;letter-spacing:-.5px;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--gold);position:relative}
+h1 em::after{content:"";position:absolute;right:0;left:0;bottom:2px;height:.16em;background:var(--gold);opacity:.25;border-radius:6px;transform-origin:right;transform:scaleX(0);animation:grow 1s .9s var(--ease) forwards}
+@keyframes grow{to{transform:none}}
+.sub{max-width:640px;margin:0 auto;color:var(--mute);font-size:18px}
+.in1{opacity:0;transform:translateY(26px);animation:in .9s var(--ease) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+
+.video{max-width:1000px;margin:0 auto 80px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:0 40px 80px -40px rgba(212,175,106,.35)}
+.video div{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000}.video iframe{width:100%;height:100%;border:0}
+
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start}
+.blk{margin-bottom:64px}
+h2{font-size:26px;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+h2::before{content:"";width:6px;height:30px;border-radius:6px;background:var(--gold)}
+.txt{color:var(--mute);font-size:18px;line-height:1.95}.txt+.txt{margin-top:16px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:.45s var(--ease)}
+.f:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--sh)}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--gold2);color:var(--gold);transition:.4s}
+.f:hover .ic{background:var(--gold);color:#000;transform:rotate(-6deg)}
+.f h4{font-size:17px;margin-bottom:2px}.f p{color:var(--mute);font-size:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g{position:relative;height:210px;border-radius:22px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--card)}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.g:hover img{transform:scale(1.07)}
+.g span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);opacity:0;transition:.35s;font-size:14px;font-weight:500;color:var(--gold)}.g:hover span{opacity:1}
+
+.side{position:sticky;top:100px;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:34px;box-shadow:var(--sh)}
+.side h3{font-size:21px;margin-bottom:24px}
+.it{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.it small{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px;margin-bottom:2px}.it small svg{color:var(--gold)}
+.it b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--gold2);color:var(--gold);border:1px solid rgba(212,175,106,.22);padding:3px 13px;border-radius:99px;font-size:12px;font-weight:600}
+.acts{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;padding:15px;border-radius:99px;font-weight:600;font-size:15px;transition:.35s var(--ease)}
+.btn.p{background:var(--gold);color:#000;box-shadow:0 12px 26px -12px rgba(212,175,106,.7)}.btn.p:hover{background:var(--ink);transform:translateY(-3px)}
+.btn.s{border:1px solid var(--line)}.btn.s:hover{border-color:var(--gold);color:var(--gold)}
+
+.cta{padding:20px 0 100px}
+.cbox{background:var(--gold);color:#0a0a0b;border-radius:40px;padding:clamp(36px,6vw,76px);text-align:center;position:relative;overflow:hidden}
+.cbox::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:#fff;filter:blur(110px);opacity:.35;top:-170px;right:-100px}
+.cbox>*{position:relative}
+.cbox h2{justify-content:center;font-size:clamp(28px,4vw,44px);margin-bottom:14px}.cbox h2::before{display:none}
+.cbox p{max-width:560px;margin:0 auto 30px;opacity:.78}
+.cbox a{display:inline-flex;gap:10px;align-items:center;background:#0a0a0b;color:var(--gold);padding:16px 38px;border-radius:99px;font-weight:600;transition:.35s var(--ease)}.cbox a:hover{background:#fff;color:#000;transform:scale(1.05)}
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--mute);font-size:13px}
+
+#modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.94);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;cursor:zoom-out}
+#modal.open{opacity:1;visibility:visible;transition:opacity .3s}
+#modal img{max-width:1000px;width:100%;max-height:85vh;object-fit:contain;border-radius:20px;border:1px solid var(--line);transform:scale(.94);transition:transform .4s var(--ease)}#modal.open img{transform:none}
+#modal button{position:absolute;top:22px;left:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;transition:.3s}#modal button:hover{background:var(--gold);color:#000}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:40px}.side{position:static}.fg,.gal{grid-template-columns:1fr}header{padding-top:120px}.pill{gap:20px}.video{margin-bottom:56px}.g{height:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in1,.rv{opacity:1!important;transform:none!important}h1 em::after{transform:none!important}}
+</style>
 </head>
-<body class="bg-[#0a0a0c] text-slate-200 antialiased selection:bg-emerald-500/30 overflow-x-hidden">
+<body>
+<div id="progress"></div>
+<nav><div class="pill">
+ <a href="../index.html" class="logo">فايق<i> أبو مرق</i></a>
+ <a href="../index.html" class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>العودة للمعرض</a>
+</div></nav>
 
-    <!-- Navbar Minimal -->
-    <nav class="w-full z-[60] border-b border-white/5 py-6 bg-[#0a0a0c]/90 backdrop-blur-md sticky top-0">
-        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-            <div class="text-xl font-bold bg-gradient-to-l from-blue-400 to-emerald-400 bg-clip-text text-transparent">
-                فايق أبو مرق
-            </div>
-            
-            <a href="../index.html" class="flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white transition-colors group">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transform group-hover:translate-x-1 transition-transform">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-                العودة للمعرض
-            </a>
-        </div>
-    </nav>
+<header><div class="wrap">
+ <div class="tags in1"><span>Backend</span><span>Frontend</span><span>Laravel</span><span>Full Stack</span><span>E-commerce</span></div>
+ <h1 class="in1" style="animation-delay:.12s">نظام إدارة متاجر <em>الإلكترونيات</em></h1>
+ <p class="sub in1" style="animation-delay:.24s">تطبيق يركز على بنية الـ Backend، يدعم ميزات العروض السريعة وتقييمات العملاء، مع عرض مفصل لعلاقات قواعد البيانات والتحكم فيها.</p>
+</div></header>
 
-    <!-- Project Header -->
-    <header class="pt-16 pb-12 px-6 hero-gradient relative">
-        <div class="max-w-7xl mx-auto text-center">
-            <div class="flex justify-center gap-2 mb-6">
-                <span class="text-[10px] font-bold px-2 py-1 bg-emerald-500/10 text-emerald-500 rounded border border-emerald-500/20 tracking-widest uppercase">Backend</span>
-                <span class="text-[10px] font-bold px-2 py-1 bg-blue-500/10 text-blue-500 rounded border border-blue-500/20 tracking-widest uppercase">Frontend</span>
-                <span class="text-[10px] font-bold px-2 py-1 bg-orange-500/10 text-orange-500 rounded border border-orange-500/20 tracking-widest uppercase">Laravel</span>
-                <span class="text-[10px] font-bold px-2 py-1 bg-purple-500/10 text-purple-500 rounded border border-purple-500/20 tracking-widest uppercase">Full Stack</span> 
-                <span class="text-[10px] font-bold px-2 py-1 bg-blue-500/10 text-blue-500 rounded border border-blue-500/20 tracking-widest uppercase">E-commerce</span>
-            </div>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                نظام إدارة متاجر الإلكترونيات
-            </h1>
-            <p class="max-w-2xl mx-auto text-slate-400 text-lg leading-relaxed">
-                تطبيق يركز على بنية الـ Backend، يدعم ميزات العروض السريعة وتقييمات العملاء، مع عرض مفصل لعلاقات قواعد البيانات والتحكم فيها.
-            </p>
-        </div>
-    </header>
+<section><div class="wrap">
+ <div class="video rv"><div><iframe src="https://www.youtube.com/embed/cC4Ci9wKpaY?autoplay=0&rel=0" title="عرض مشروع متجر الأجهزة" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
 
-    <!-- Main Content Area -->
-    <section class="pb-24 px-6 relative z-10">
-        <div class="max-w-7xl mx-auto">
-            
-            <!-- Video Presentation -->
-            <div class="w-full max-w-5xl mx-auto mb-16 shadow-[0_0_50px_-15px_rgba(16,185,129,0.2)] rounded-[1.5rem]">
-                <div class="glass p-2 border border-white/10 rounded-[1.5rem]">
-                    <div class="w-full aspect-video overflow-hidden rounded-xl bg-[#0a0a0c]">
-                        <iframe 
-                            class="w-full h-full" 
-                            src="https://www.youtube.com/embed/cC4Ci9wKpaY?autoplay=0&rel=0" 
-                            title="عرض مشروع متجر الأجهزة" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen
-                                referrerpolicy="strict-origin-when-cross-origin">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
+ <div class="grid">
+  <div>
+   <div class="blk rv"><h2>نظرة عامة على المشروع</h2>
+    <p class="txt">هذا المشروع عبارة عن منصة تجارة إلكترونية متخصصة في بيع الأجهزة الإلكترونية. تم بناء النظام مع التركيز بشكل أساسي على قوة الواجهة الخلفية (Backend) لتتحمل العمليات المعقدة والبيانات الضخمة.</p>
+    <p class="txt">تتضمن المنصة ميزات متقدمة مثل العروض السريعة (Flash Sales)، نظام تقييم متكامل، وبنية قواعد بيانات (MySQL) منظمة بعناية لضمان سرعة الاستعلامات، تكامل البيانات، وكفاءة الأداء العالية حتى مع وجود ضغط على المتجر.</p>
+   </div>
 
-            <!-- Content Grid (2 Columns: Main Info + Sidebar) -->
-            <div class="grid lg:grid-cols-3 gap-12 items-start">
-                
-                <!-- Main Project Details -->
-                <div class="lg:col-span-2 space-y-12">
-                    
-                    <!-- Overview -->
-                    <div>
-                        <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                            <div class="w-2 h-8 bg-emerald-600 rounded-full"></div>
-                            نظرة عامة على المشروع
-                        </h2>
-                        <p class="text-slate-400 leading-relaxed text-lg">
-                            هذا المشروع عبارة عن منصة تجارة إلكترونية متخصصة في بيع الأجهزة الإلكترونية. تم بناء النظام مع التركيز بشكل أساسي على قوة الواجهة الخلفية (Backend) لتتحمل العمليات المعقدة والبيانات الضخمة.
-                        </p>
-                        <p class="text-slate-400 leading-relaxed text-lg mt-4">
-                            تتضمن المنصة ميزات متقدمة مثل العروض السريعة (Flash Sales)، نظام تقييم متكامل، وبنية قواعد بيانات (MySQL) منظمة بعناية لضمان سرعة الاستعلامات، تكامل البيانات، وكفاءة الأداء العالية حتى مع وجود ضغط على المتجر.
-                        </p>
-                    </div>
-
-                    <!-- Features -->
-                    <div>
-                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
-                            <div class="w-2 h-8 bg-emerald-600 rounded-full"></div>
-                            المميزات الرئيسية
-                        </h2>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white mb-1">إدارة العروض (Flash Sales)</h4>
-                                    <p class="text-sm text-slate-400">التحكم الكامل في الكتالوج وإعداد عروض ترويجية مؤقتة بدقة برمجية.</p>
-                                </div>
-                            </div>
-                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white mb-1">نظام تقييم ومراجعات</h4>
-                                    <p class="text-sm text-slate-400">إتاحة الفرصة للعملاء لتقييم الأجهزة وكتابة مراجعات تفصيلية مدعومة بقاعدة البيانات.</p>
-                                </div>
-                            </div>
-                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white mb-1">بنية قواعد بيانات قوية</h4>
-                                    <p class="text-sm text-slate-400">تصميم جداول وعلاقات معقدة (Relations) تضمن تكامل البيانات وسرعة استرجاعها.</p>
-                                </div>
-                            </div>
-                            <div class="glass p-5 rounded-2xl flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-white mb-1">لوحة تحكم إدارية (Admin)</h4>
-                                    <p class="text-sm text-slate-400">واجهة مخصصة للإدارة للتحكم في المخزون، الطلبات، ومتابعة نشاط العملاء.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project Gallery -->
-                    <div>
-                        <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
-                            <div class="w-2 h-8 bg-emerald-600 rounded-full"></div>
-                            لقطات من المشروع
-                        </h2>
-                        <div class="grid grid-cols-2 gap-4">
-                            <!-- تم تعديل مسار الصورة ليكون store.png -->
-                            <div class="h-48 rounded-2xl overflow-hidden glass border border-white/10 group cursor-pointer relative" onclick="openModal('../img/store.png')">
-                                <img src="../img/store.png" alt="لقطة شاشة 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                                    <span class="text-white font-medium text-sm border border-white/30 px-4 py-2 rounded-lg backdrop-blur-sm">تكبير الصورة</span>
-                                </div>
-                            </div>
-                            <div class="h-48 rounded-2xl overflow-hidden glass border border-white/10 group cursor-pointer relative" onclick="openModal('../img/store.png')">
-                                <img src="../img/store.png" alt="لقطة شاشة 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                                    <span class="text-white font-medium text-sm border border-white/30 px-4 py-2 rounded-lg backdrop-blur-sm">تكبير الصورة</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Sidebar Details -->
-                <div class="lg:col-span-1">
-                    <div class="glass rounded-[2rem] p-8 border border-white/5 sticky top-28">
-                        <h3 class="text-xl font-bold mb-6">بطاقة المشروع</h3>
-                        
-                        <div class="space-y-6">
-                            <!-- Info item -->
-                            <div class="border-b border-white/5 pb-4">
-                                <div class="text-slate-500 text-xs mb-1 flex items-center gap-2">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                    دوري في المشروع
-                                </div>
-                                <div class="font-bold text-white">Full-Stack Developer</div>
-                            </div>
-                            
-                            <!-- Info item -->
-                            <div class="border-b border-white/5 pb-4">
-                                <div class="text-slate-500 text-xs mb-1 flex items-center gap-2">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                                    المدة الزمنية
-                                </div>
-                                <div class="font-bold text-white">5 أسابيع</div>
-                            </div>
-
-                            <!-- Tags -->
-                            <div class="pb-4">
-                                <div class="text-slate-500 text-xs mb-3 flex items-center gap-2">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                                    التقنيات المستخدمة
-                                </div>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Laravel</span>
-                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">PHP</span>
-                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">MySQL</span>
-                                    <span class="px-3 py-1 bg-white/5 rounded-lg text-xs font-medium border border-white/5">Bootstrap</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="mt-8 flex flex-col gap-3">
-                            <!-- تم تغيير لون الزر ليتوافق مع السمة الخضراء للـ Backend -->
-                            <a href="https://youtu.be/cC4Ci9wKpaY" target="_blank" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold flex justify-center items-center gap-2 transition-all shadow-lg shadow-emerald-600/20">
-                                مشاهدة العرض الحي (Demo)
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            </a>
-                            <a href="#" class="w-full py-4 bg-white/5 hover:bg-white/10 text-white rounded-xl font-bold flex justify-center items-center gap-2 transition-all border border-white/10">
-                                استعراض الكود (GitHub)
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Call To Action (Next Project) -->
-    <section class="py-20 border-t border-white/5 bg-[#08080a]">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold mb-6">هل تبحث عن بناء منصة مشابهة؟</h2>
-            <p class="text-slate-400 mb-8">دعنا نتحدث عن فكرتك ونحولها إلى مشروع حقيقي متكامل باستخدام أحدث تقنيات الويب.</p>
-            <a href="portfolio.html#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-black hover:bg-slate-200 rounded-full font-bold transition-all transform hover:scale-105">
-                تواصل معي الآن
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 border-t border-white/5 bg-[#0a0a0c]">
-        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
-            بُني بكل حب في غزة - خريج UCAS &copy; 2024
-        </div>
-    </footer>
-
-    <!-- Modal تكبير الصورة -->
-    <div id="image-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
-        <div class="absolute inset-0 bg-black/95 backdrop-blur-sm transition-opacity opacity-0 duration-300 cursor-pointer" id="modal-backdrop" onclick="closeModal()"></div>
-        
-        <div class="relative z-10 max-w-5xl w-full px-6 flex flex-col items-center justify-center transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
-            <button onclick="closeModal()" class="absolute -top-14 right-6 md:-top-4 md:-right-4 w-12 h-12 bg-white/10 hover:bg-red-500 text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-md border border-white/20 z-20 shadow-xl cursor-pointer">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <img id="modal-img" src="" alt="تكبير" class="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10">
-        </div>
+   <div class="blk rv"><h2>المميزات الرئيسية</h2>
+    <div class="fg">
+     <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><h4>إدارة العروض (Flash Sales)</h4><p>التحكم الكامل في الكتالوج وإعداد عروض ترويجية مؤقتة بدقة برمجية.</p></div></div>
+     <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><h4>نظام تقييم ومراجعات</h4><p>إتاحة الفرصة للعملاء لتقييم الأجهزة وكتابة مراجعات تفصيلية مدعومة بقاعدة البيانات.</p></div></div>
+     <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div><h4>بنية قواعد بيانات قوية</h4><p>تصميم جداول وعلاقات معقدة (Relations) تضمن تكامل البيانات وسرعة استرجاعها.</p></div></div>
+     <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div><h4>لوحة تحكم إدارية (Admin)</h4><p>واجهة مخصصة للإدارة للتحكم في المخزون، الطلبات، ومتابعة نشاط العملاء.</p></div></div>
     </div>
+   </div>
 
-    <script>
-        const modal = document.getElementById('image-modal');
-        const modalBackdrop = document.getElementById('modal-backdrop');
-        const modalContent = document.getElementById('modal-content');
-        const modalImg = document.getElementById('modal-img');
+   <div class="blk rv"><h2>لقطات من المشروع</h2>
+    <div class="gal">
+     <div class="g" onclick="openModal('../img/store.png')"><img src="../img/store.png" alt="لقطة شاشة 1"><span>تكبير الصورة</span></div>
+     <div class="g" onclick="openModal('../img/store.png')"><img src="../img/store.png" alt="لقطة شاشة 2"><span>تكبير الصورة</span></div>
+    </div>
+   </div>
+  </div>
 
-        function openModal(src) {
-            if(!modal || !modalImg) return;
-            
-            modalImg.src = src;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            
-            setTimeout(() => {
-                modalBackdrop.classList.remove('opacity-0');
-                modalBackdrop.classList.add('opacity-100');
-                modalContent.classList.remove('scale-95', 'opacity-0');
-                modalContent.classList.add('scale-100', 'opacity-100');
-            }, 10);
-        }
+  <aside class="side rv">
+   <h3>بطاقة المشروع</h3>
+   <div class="it"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>دوري في المشروع</small><b>Full-Stack Developer</b></div>
+   <div class="it"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>المدة الزمنية</small><b>5 أسابيع</b></div>
+   <div><small style="display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px"><svg style="color:var(--gold)" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>التقنيات المستخدمة</small>
+    <div class="chips"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div></div>
+   <div class="acts">
+    <a href="https://youtu.be/cC4Ci9wKpaY" target="_blank" class="btn p">مشاهدة العرض الحي (Demo) <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+    <a href="#" class="btn s">استعراض الكود (GitHub)</a>
+   </div>
+  </aside>
+ </div>
+</div></section>
 
-        function closeModal() {
-            if(!modal) return;
-            
-            modalBackdrop.classList.remove('opacity-100');
-            modalBackdrop.classList.add('opacity-0');
-            modalContent.classList.remove('scale-100', 'opacity-100');
-            modalContent.classList.add('scale-95', 'opacity-0');
-            
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modalImg.src = ''; 
-                document.body.style.overflow = '';
-            }, 300);
-        }
+<section class="cta"><div class="wrap"><div class="cbox rv">
+ <h2>هل تبحث عن بناء منصة مشابهة؟</h2>
+ <p>دعنا نتحدث عن فكرتك ونحولها إلى مشروع حقيقي متكامل باستخدام أحدث تقنيات الويب.</p>
+ <a href="../index.html#contact">تواصل معي الآن <span>←</span></a>
+</div></div></section>
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                closeModal();
-            }
-        });
-    </script>
+<footer>بُني بكل حب في غزة - خريج UCAS &copy; 2026</footer>
+
+<div id="modal" onclick="closeModal()"><button type="button" aria-label="إغلاق">✕</button><img id="modal-img" src="" alt="تكبير" onclick="event.stopPropagation()"></div>
+
+<script>
+const modal=document.getElementById('modal'),mimg=document.getElementById('modal-img');
+function openModal(src){mimg.src=src;modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+h.scrollTop/(h.scrollHeight-h.clientHeight||1)+')'},{passive:true});
+</script>
 </body>
 </html>
