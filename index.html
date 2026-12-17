@@ -3,57 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فايق أبو مرق | مصمم ومطور مواقع ويب</title>
+<title data-i="title">فايق أبو مرق | مصمم ومطور مواقع ويب</title>
+<script>try{var d=document.documentElement,t=localStorage.getItem('theme'),l=localStorage.getItem('lang');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);if(l==='en'){d.lang='en';d.dir='ltr'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F3EC;--card:#FFFDF9;--ink:#2B2620;--mute:#6E665A;--gold:#A8803F;--gold-d:#8A6A2F;--on-gold:#FFFDF9;--gold2:rgba(168,128,63,.12);--line:rgba(43,38,32,.10);--ok:#5E8B5A;--glass:rgba(255,253,249,.82);--ease:cubic-bezier(.22,1,.36,1);--sh:0 1px 2px rgba(43,38,32,.06),0 18px 40px -18px rgba(43,38,32,.2)}
+/* ===== theme: light (sand & bronze) is the default, dark (black & gold) is [data-theme=dark] ===== */
+:root{
+ --bg:#F7F3EC;--bg2:#EFE8DB;--card:#FFFDF9;--ink:#2B2620;--mute:#6E665A;
+ --gold:#A8803F;--gold-d:#8A6A2F;--on-gold:#FFFDF9;--gold2:rgba(168,128,63,.12);--gold-line:rgba(168,128,63,.3);
+ --line:rgba(43,38,32,.10);--ok:#5E8B5A;--glass:rgba(255,253,249,.82);--shot-bg:#ECE3D0;
+ --hero-a:rgba(168,128,63,.16);--hero-b:rgba(168,128,63,.07);--glow:rgba(138,106,47,.4);
+ --btn-sh:rgba(138,106,47,.55);--btn-sh-h:rgba(43,38,32,.4);
+ --cb-bg:#2B2620;--cb-fg:#F7F3EC;--cb-mute:rgba(247,243,236,.76);--cb-field:rgba(247,243,236,.08);--cb-field-f:rgba(247,243,236,.14);
+ --cb-line:rgba(247,243,236,.24);--cb-accent:#D4AF6A;--cb-btn:#D4AF6A;--cb-btn-fg:#2B2620;--cb-btn-h:#F7F3EC;--cb-btn-hfg:#2B2620;
+ --cb-glow:#D4AF6A;--cb-glow-o:.28;--cb-ok:#E8C98A;--cb-err:#FFB8A3;
+ --ease:cubic-bezier(.22,1,.36,1);--sh:0 1px 2px rgba(43,38,32,.06),0 18px 40px -18px rgba(43,38,32,.2);
+ --o:right;--dx:-1;color-scheme:light}
+:root[data-theme=dark]{
+ --bg:#0a0a0b;--bg2:#1a1a1e;--card:#131316;--ink:#f5efe4;--mute:#9b958a;
+ --gold:#d4af6a;--gold-d:#d4af6a;--on-gold:#0a0a0b;--gold2:rgba(212,175,106,.12);--gold-line:rgba(212,175,106,.25);
+ --line:rgba(255,255,255,.09);--ok:#10b981;--glass:rgba(19,19,22,.8);--shot-bg:#1a1a1e;
+ --hero-a:rgba(212,175,106,.16);--hero-b:rgba(212,175,106,.06);--glow:rgba(212,175,106,.35);
+ --btn-sh:rgba(212,175,106,.7);--btn-sh-h:rgba(212,175,106,.6);
+ --cb-bg:#d4af6a;--cb-fg:#0a0a0b;--cb-mute:rgba(10,10,11,.75);--cb-field:rgba(10,10,11,.07);--cb-field-f:rgba(10,10,11,.12);
+ --cb-line:rgba(10,10,11,.28);--cb-accent:#0a0a0b;--cb-btn:#0a0a0b;--cb-btn-fg:#d4af6a;--cb-btn-h:#fff;--cb-btn-hfg:#000;
+ --cb-glow:#fff;--cb-glow-o:.35;--cb-ok:#0a0a0b;--cb-err:#7f1d1d;
+ --sh:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.6);color-scheme:dark}
+:root[dir=ltr]{--o:left;--dx:1}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
 a{color:inherit;text-decoration:none}::selection{background:var(--gold);color:var(--on-gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-#progress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--gold);transform-origin:right;transform:scaleX(0);z-index:95}
+#progress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--gold);transform-origin:var(--o);transform:scaleX(0);z-index:95}
+.arr{display:inline-block}:root[dir=ltr] .arr{transform:scaleX(-1)}
 
 /* nav */
 nav{position:fixed;top:16px;right:0;left:0;z-index:60;display:flex;justify-content:center;padding:0 16px}
-.pill{display:flex;align-items:center;gap:40px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:10px 14px 10px 22px;box-shadow:var(--sh);transition:.4s var(--ease)}
+.pill{display:flex;align-items:center;gap:28px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding-block:10px;padding-inline:22px 14px;box-shadow:var(--sh);transition:.4s var(--ease)}
 .logo{font-weight:700;font-size:18px}.logo i{color:var(--gold-d);font-style:normal}
 .links{display:flex;align-items:center;gap:6px;font-size:14px}
 .links a{padding:8px 16px;border-radius:99px;color:var(--mute);transition:.25s}
 .links a:hover,.links a.on{background:var(--gold2);color:var(--gold-d)}
-.links .cta{background:var(--gold-d);color:var(--on-gold);margin-right:8px}.links .cta:hover{background:var(--ink);color:var(--on-gold)}
+.links .cta{background:var(--gold-d);color:var(--on-gold);margin-inline-start:8px}.links .cta:hover{background:var(--ink);color:var(--on-gold)}
+.tools{display:flex;align-items:center;gap:6px}
+.tb{display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;transition:.25s}
+.tb:hover{border-color:var(--gold);color:var(--gold-d);background:var(--gold2)}
+.tt svg{display:block}.tt .sun{display:none}:root[data-theme=dark] .tt .sun{display:block}:root[data-theme=dark] .tt .moon{display:none}
+:root[lang=en] .to-en,:root[lang=ar] .to-ar{display:none}
 .burger{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink)}
 #menu{position:fixed;inset:0;background:var(--bg);z-index:80;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:30px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .35s}
-#menu.open{opacity:1;pointer-events:auto}#menu .x{position:absolute;top:22px;left:24px;font-size:26px}
+#menu.open{opacity:1;pointer-events:auto}#menu .x{position:absolute;top:22px;inset-inline-end:24px;font-size:26px}
 
 /* hero */
 #home{position:relative;padding:150px 0 90px;overflow:hidden}
-#home::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 10%,rgba(168,128,63,.16),transparent 70%),radial-gradient(500px 400px at 5% 90%,rgba(168,128,63,.07),transparent 70%);pointer-events:none}
+#home::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 10%,var(--hero-a),transparent 70%),radial-gradient(500px 400px at 5% 90%,var(--hero-b),transparent 70%);pointer-events:none}
 #home::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 65%);opacity:.7;pointer-events:none}
 .hg{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:99px;font-size:13px;font-weight:500;box-shadow:var(--sh)}
 .chip b{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,139,90,.5)}70%{box-shadow:0 0 0 9px transparent}}
 h1{font-size:clamp(42px,6.4vw,82px);line-height:1.18;font-weight:700;letter-spacing:-1px;margin:26px 0 22px}
+:root[dir=rtl] h1,:root[dir=rtl] .sh h2{letter-spacing:0}
+:root[dir=ltr] h1{font-size:clamp(40px,5.2vw,68px);line-height:1.12}
 h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
-h1 em::after{content:"";position:absolute;right:0;left:0;bottom:2px;height:.16em;background:var(--gold);opacity:.18;border-radius:6px;transform-origin:right;transform:scaleX(0);animation:grow 1s .9s var(--ease) forwards}
+:root[dir=ltr] h1 em{white-space:normal}
+h1 em::after{content:"";position:absolute;right:0;left:0;bottom:2px;height:.16em;background:var(--gold);opacity:.18;border-radius:6px;transform-origin:var(--o);transform:scaleX(0);animation:grow 1s .9s var(--ease) forwards}
 @keyframes grow{to{transform:none}}
 .lead{max-width:520px;color:var(--mute);font-size:18px;margin-bottom:36px}.lead b{color:var(--ink);font-weight:600}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .btn{padding:15px 32px;border-radius:99px;font-weight:600;font-size:15px;transition:.35s var(--ease);display:inline-flex;gap:10px}
-.btn.p{background:var(--gold-d);color:var(--on-gold);box-shadow:0 12px 24px -10px rgba(138,106,47,.55)}.btn.p:hover{background:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -10px rgba(43,38,32,.4)}
+.btn.p{background:var(--gold-d);color:var(--on-gold);box-shadow:0 12px 24px -10px var(--btn-sh)}.btn.p:hover{background:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -10px var(--btn-sh-h)}
 .btn.s{background:transparent;border:1px solid var(--line)}.btn.s:hover{border-color:var(--gold);color:var(--gold-d)}
 .in1{opacity:0;transform:translateY(26px);animation:in .9s var(--ease) forwards}
 @keyframes in{to{opacity:1;transform:none}}
 .vis{position:relative;justify-self:center;width:min(420px,88%)}
-.vis .im{aspect-ratio:4/5;border-radius:36px;overflow:hidden;background:var(--gold2);box-shadow:0 40px 70px -30px rgba(138,106,47,.4);border:6px solid var(--card)}
+.vis .im{aspect-ratio:4/5;border-radius:36px;overflow:hidden;background:var(--gold2);box-shadow:0 40px 70px -30px var(--glow);border:6px solid var(--card)}
 .vis img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.vis:hover img{transform:scale(1.05)}
 .fl{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:var(--sh);font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;animation:fy 6s ease-in-out infinite}
-.fl i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px}
-.fl.a{top:40px;right:-34px}.fl.a i{background:var(--gold2);color:var(--gold-d)}
-.fl.b{bottom:50px;left:-34px;animation-delay:-3s}.fl.b i{background:var(--gold2);color:var(--gold-d)}
+.fl i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;background:var(--gold2);color:var(--gold-d)}
+.fl.a{top:40px;inset-inline-start:-34px}
+.fl.b{bottom:50px;inset-inline-end:-34px;animation-delay:-3s}
 @keyframes fy{50%{transform:translateY(-8px)}}
 
 /* strip */
@@ -70,51 +104,58 @@ section{padding:110px 0}
 .sh a{font-weight:600;color:var(--gold-d);display:inline-flex;gap:8px;transition:gap .3s}.sh a:hover{gap:14px}
 
 .stats{margin-top:-1px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);overflow:hidden}
-.stats>div{padding:38px 24px;text-align:center;border-left:1px solid var(--line)}.stats>div:last-child{border:0}
+.stats>div{padding:38px 24px;text-align:center;border-inline-end:1px solid var(--line)}.stats>div:last-child{border:0}
 .stats .n{font-size:clamp(38px,5vw,60px);font-weight:700;color:var(--gold);line-height:1.2}
 .stats p{color:var(--mute);font-size:14px}
 
-/* projects showcase */
+/* projects grid */
 .tgs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tgs span{font-size:11px;font-weight:600;padding:3px 12px;border-radius:99px;background:var(--gold2);color:var(--gold-d)}
-.more{color:var(--gold-d);font-weight:600;font-size:14px;display:inline-flex;gap:8px;transition:gap .3s}.more:hover{gap:14px}
-.showcase{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:14px}
-.tab{position:relative;text-align:right;font:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:22px;padding:22px 24px 26px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;transition:.45s var(--ease);overflow:hidden}
-.tab:hover{background:var(--card);transform:translateX(-4px)}
-.tab .nm{grid-row:span 2;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--gold2);color:var(--gold-d);font-weight:700;transition:.4s}
-.tab b{font-size:17px;line-height:1.5;color:var(--ink)}
-.tab small{color:var(--mute);font-size:12px;letter-spacing:.5px}
-.tab .bar{position:absolute;right:0;left:0;bottom:0;height:4px;background:transparent}
-.tab .bar i{display:block;height:100%;background:var(--gold);transform-origin:right;transform:scaleX(0)}
-.tab.on{background:var(--card);border-color:var(--gold);box-shadow:var(--sh)}
-.tab.on .nm{background:var(--gold-d);color:var(--on-gold)}
-.showcase.run .tab.on .bar i{animation:fill 7s linear forwards}
-.showcase:hover .tab.on .bar i{animation-play-state:paused}
-@keyframes fill{to{transform:none}}
-.stage{display:grid;background:var(--card);border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:var(--sh)}
-.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s var(--ease),transform .8s var(--ease),visibility 0s .6s}
-.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.slide .ph{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#ECE3D0}
-.slide .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.8s var(--ease)}
-.slide.on .ph img{transform:none}.slide.on .ph:hover img{transform:scale(1.04)}
-.pl{position:absolute;bottom:18px;left:18px;display:flex;align-items:center;gap:10px;background:rgba(255,253,249,.92);color:var(--ink);backdrop-filter:blur(8px);padding:9px 18px 9px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.cnt{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-bottom:8px}.cnt b{color:var(--gold-d);font-size:20px}
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--sh);transition:transform .45s var(--ease),border-color .45s,opacity .9s var(--ease)}
+.pc:hover{transform:translateY(-6px);border-color:var(--gold)}
+.pc .ph{position:relative;display:flex;flex-direction:column;aspect-ratio:16/10;overflow:hidden;background:var(--shot-bg)}
+.bb{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--line);direction:ltr}
+.bb i{width:10px;height:10px;border-radius:50%;background:#D9886F}.bb i:nth-child(2){background:#D9B25F}.bb i:nth-child(3){background:#8FAE7B}
+.bb::after{content:"";width:44px;flex:none}
+.bb em{flex:1;max-width:260px;margin:0 auto;font:500 11px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-align:center;letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot{position:relative;flex:1;min-height:0;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+.pc:hover .shot img{transform:scale(1.05)}
+.num{position:absolute;top:52px;inset-inline-start:14px;min-width:42px;height:42px;padding:0 12px;border-radius:14px;display:grid;place-items:center;background:var(--gold-d);color:var(--on-gold);font-weight:700;font-size:15px;box-shadow:var(--sh)}
+.pl{position:absolute;bottom:16px;inset-inline-end:16px;display:flex;align-items:center;gap:10px;background:rgba(255,253,249,.92);color:#2B2620;backdrop-filter:blur(8px);padding-block:8px;padding-inline:10px 16px;border-radius:99px;font-size:13px;font-weight:600}
 .pl svg{background:var(--gold-d);color:var(--on-gold);border-radius:50%;padding:7px;width:30px;height:30px}
-.slide .info{padding:30px 36px 34px}
-.slide h3{font-size:clamp(22px,2.6vw,30px);line-height:1.4;margin-bottom:10px}
-.slide p{color:var(--mute);max-width:640px;margin-bottom:24px}
-.slide .row{display:flex;gap:12px;flex-wrap:wrap}
-.slide .btn{padding:12px 26px;font-size:14px}
-@media(max-width:900px){.showcase{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}.tab{min-width:230px}.tab:hover{transform:none}.slide .info{padding:24px}}
+.pc .info{display:flex;flex-direction:column;flex:1;padding:26px 28px 30px}
+.pc h3{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-bottom:10px}
+.pc p{color:var(--mute);font-size:15px;margin-bottom:22px}
+.pc .row{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.pc .btn{padding:12px 26px;font-size:14px}
+.pc.mc{justify-content:center;align-items:center;text-align:center;gap:14px;padding:40px 32px;background:transparent;border:2px dashed var(--gold-line);box-shadow:none}
+.pc.mc:hover{background:var(--card);border-color:var(--gold)}
+.mc .yt{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:var(--gold2);color:var(--gold-d);transition:.4s}
+.mc:hover .yt{background:var(--gold-d);color:var(--on-gold);transform:rotate(-6deg)}
+.mc h3{margin:0}.mc p{margin:0;max-width:340px}
+.mc .btn{margin-top:6px}
 
-/* skills */
+/* skills + services icons */
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--gold2);color:var(--gold-d);transition:.4s}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;transition:.45s var(--ease)}
 .sc:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:var(--sh)}
-.sc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--gold2);color:var(--gold-d);margin-bottom:22px;transition:.4s}
-.sc:hover .ic{background:var(--gold-d);color:var(--on-gold);transform:rotate(-6deg)}
+.sc .ic{margin-bottom:22px}
+.sc:hover .ic,.sv:hover .ic{background:var(--gold-d);color:var(--on-gold);transform:rotate(-6deg)}
 .sc h3{font-size:20px;margin-bottom:14px}
-.sc div.t{display:flex;flex-wrap:wrap;gap:8px}.sc div.t span{background:var(--bg);border:1px solid var(--line);padding:3px 13px;border-radius:99px;font-size:13px}
+.sc div.t,.sv div.t{display:flex;flex-wrap:wrap;gap:8px}.sc div.t span,.sv div.t span{background:var(--bg);border:1px solid var(--line);padding:3px 13px;border-radius:99px;font-size:13px}
+
+/* services */
+.svs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;row-gap:8px;align-items:start;transition:.45s var(--ease)}
+.sv:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:var(--sh)}
+.sv .ic{grid-row:1/4}
+.sv h3{font-size:21px;line-height:1.5;align-self:center}
+.sv p{color:var(--mute);font-size:15px}
+.sv div.t{margin-top:6px}
 
 /* why */
 .why{background:var(--card);border-block:1px solid var(--line)}
@@ -125,53 +166,57 @@ section{padding:110px 0}
 .wg h4{font-size:20px;margin:6px 0}.wg p{color:var(--mute);font-size:14px}
 
 /* contact */
-.cbox{background:var(--gold-d);color:var(--on-gold);border-radius:40px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:1fr 1.1fr;gap:60px;position:relative;overflow:hidden}
-.cbox::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#fff;filter:blur(120px);opacity:.22;top:-160px;left:-120px}
+.cbox{background:var(--cb-bg);color:var(--cb-fg);border-radius:40px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:1fr 1.1fr;gap:60px;position:relative;overflow:hidden;transition:background .35s,color .35s}
+.cbox::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--cb-glow);filter:blur(120px);opacity:var(--cb-glow-o);top:-160px;inset-inline-start:-120px;pointer-events:none}
 .cbox>*{position:relative}
 .cbox h2{font-size:clamp(36px,5vw,64px);line-height:1.2;margin-bottom:18px}
-.cbox .t{color:rgba(255,253,249,.85);margin-bottom:32px}
-.mail{display:inline-flex;direction:ltr;gap:12px;background:rgba(255,253,249,.14);border:1px solid rgba(255,253,249,.32);padding:12px 22px;border-radius:99px;font-weight:500;word-break:break-all;transition:.3s}.mail:hover{background:var(--card);color:var(--gold-d)}
+.cbox .t{color:var(--cb-mute);margin-bottom:32px}
+.mail{display:inline-flex;direction:ltr;gap:12px;background:var(--cb-field);border:1px solid var(--cb-line);padding:12px 22px;border-radius:99px;font-weight:500;word-break:break-all;transition:.3s}.mail:hover{background:var(--cb-btn-h);color:var(--cb-btn-hfg)}
 form{display:flex;flex-direction:column;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-input,textarea{width:100%;background:rgba(255,253,249,.12);border:1px solid rgba(255,253,249,.32);border-radius:16px;color:var(--on-gold);font:inherit;padding:15px 20px;outline:0;resize:none;transition:.3s}
-input:focus,textarea:focus{border-color:var(--on-gold);background:rgba(255,253,249,.2)}
-::placeholder{color:rgba(255,253,249,.7)}
-form button{cursor:pointer;border:0;background:var(--card);color:var(--gold-d);font:600 16px 'IBM Plex Sans Arabic';padding:17px;border-radius:99px;transition:.35s var(--ease)}
-form button:hover{background:var(--ink);color:var(--on-gold)}form button:disabled{opacity:.6;cursor:wait}
-#form-status{text-align:center;font-size:14px;color:var(--on-gold);font-weight:500}#form-status.hidden{display:none}#form-status.err{color:#FFE3D6}
+input,textarea{width:100%;background:var(--cb-field);border:1px solid var(--cb-line);border-radius:16px;color:var(--cb-fg);font:inherit;padding:15px 20px;outline:0;resize:none;transition:.3s}
+input:focus,textarea:focus{border-color:var(--cb-accent);background:var(--cb-field-f)}
+::placeholder{color:var(--cb-mute);opacity:1}
+form button{cursor:pointer;border:0;background:var(--cb-btn);color:var(--cb-btn-fg);font:600 16px 'IBM Plex Sans Arabic',sans-serif;padding:17px;border-radius:99px;transition:.35s var(--ease)}
+form button:hover{background:var(--cb-btn-h);color:var(--cb-btn-hfg)}form button:disabled{opacity:.6;cursor:wait}
+#form-status{text-align:center;font-size:14px;font-weight:500;color:var(--cb-ok)}#form-status.hidden{display:none}#form-status.err{color:var(--cb-err)}
 footer{padding:44px 0;text-align:center;color:var(--mute);font-size:13px}
 footer .logo{color:var(--ink);margin-bottom:12px}
-footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-weight:500}footer .f a:hover{color:var(--gold)}
+footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-weight:500}footer .f a:hover{color:var(--gold-d)}
 
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){
- .links{display:none}.burger{display:block}.pill{gap:20px;padding:8px 14px 8px 20px}
- .hg,.bento,.cbox,.two{grid-template-columns:1fr}.hg{gap:50px}.vis{order:-1;width:min(300px,76%)}.fl.a{right:-14px}.fl.b{left:-14px}
- .pc.big{grid-row:auto}.pc.big .ph{aspect-ratio:16/10;flex:none;min-height:0}
- .sg,.wg{grid-template-columns:1fr 1fr}.stats>div{padding:26px 6px}.cbox{gap:36px;border-radius:30px}section{padding:76px 0}#home{padding-top:120px}
+ .links{display:none}.burger{display:block}.pill{gap:16px;padding-block:8px;padding-inline:20px 14px}
+ .hg,.cbox,.two{grid-template-columns:1fr}.hg{gap:50px}.vis{order:-1;width:min(300px,76%)}.fl.a{inset-inline-start:-14px}.fl.b{inset-inline-end:-14px}
+ .pg{grid-template-columns:1fr}.pc .info{padding:22px}
+ .sg,.wg{grid-template-columns:1fr 1fr}.svs{grid-template-columns:1fr}.stats>div{padding:26px 6px}.cbox{gap:36px;border-radius:30px}section{padding:76px 0}#home{padding-top:120px}
 }
-@media(max-width:560px){.sg,.wg{grid-template-columns:1fr}}
+@media(max-width:560px){.sg,.wg{grid-template-columns:1fr}.sv{grid-template-columns:1fr;padding:26px}.sv .ic{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in1,.rv{opacity:1!important;transform:none!important}h1 em::after{transform:none!important}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <nav><div class="pill" id="pill">
- <a href="#home" class="logo">فايق<i> أبو مرق</i></a>
- <div class="links"><a href="#home">الرئيسية</a><a href="#skills">المهارات</a><a href="#projects">المشاريع</a><a href="#services">الخدمات</a><a href="#contact" class="cta">تواصل معي</a></div>
- <button class="burger" id="open" aria-label="القائمة">☰</button>
+ <a href="#home" class="logo" data-i="logo">فايق<i> أبو مرق</i></a>
+ <div class="links"><a href="#home" data-i="nav.home">الرئيسية</a><a href="#skills" data-i="nav.skills">المهارات</a><a href="#projects" data-i="nav.projects">المشاريع</a><a href="#services" data-i="nav.services">الخدمات</a><a href="#contact" class="cta" data-i="nav.contact">تواصل معي</a></div>
+ <div class="tools">
+  <button class="tb tt" id="theme" type="button" aria-label="تبديل المظهر (فاتح / داكن)" data-ia="aria-label:tt.aria"><svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+  <button class="tb lt" id="lang" type="button" aria-label="التبديل إلى الإنجليزية" data-ia="aria-label:lt.aria"><span class="to-en">EN</span><span class="to-ar">ع</span></button>
+ </div>
+ <button class="burger" id="open" aria-label="القائمة" data-ia="aria-label:menu.open">☰</button>
 </div></nav>
-<div id="menu"><button class="burger x" id="close" aria-label="إغلاق">✕</button>
- <a href="#home">الرئيسية</a><a href="#skills">المهارات</a><a href="#projects">المشاريع</a><a href="#services">الخدمات</a><a href="#contact" style="color:var(--gold)">تواصل معي</a></div>
+<div id="menu"><button class="burger x" id="close" aria-label="إغلاق" data-ia="aria-label:menu.close">✕</button>
+ <a href="#home" data-i="nav.home">الرئيسية</a><a href="#skills" data-i="nav.skills">المهارات</a><a href="#projects" data-i="nav.projects">المشاريع</a><a href="#services" data-i="nav.services">الخدمات</a><a href="#contact" style="color:var(--gold-d)" data-i="nav.contact">تواصل معي</a></div>
 
 <header id="home"><div class="wrap hg">
  <div>
-  <div class="chip in1"><b></b>متاح للمشاريع والتعاون البرمجي</div>
-  <h1 class="in1" style="animation-delay:.12s">أصمم وأطور<br><em>مستقبلك الرقمي</em></h1>
-  <p class="lead in1" style="animation-delay:.24s">أنا فايق أبو مرق، خريج تطوير مواقع الويب من UCAS. أدمج بين الإبداع في التصميم والقوة في البرمجة باستخدام <b>Laravel</b> و <b>Vue.js</b> لبناء حلول تنافسية.</p>
-  <div class="btns in1" style="animation-delay:.36s"><a href="#projects" class="btn p">استعرض أعمالي <span>←</span></a><a href="#contact" class="btn s">تحدث معي</a></div>
+  <div class="chip in1"><b></b><span data-i="hero.chip">متاح للمشاريع والتعاون البرمجي</span></div>
+  <h1 class="in1" style="animation-delay:.12s" data-i="hero.h1">أصمم وأطور<br><em>مستقبلك الرقمي</em></h1>
+  <p class="lead in1" style="animation-delay:.24s" data-i="hero.lead">أنا فايق أبو مرق، خريج تطوير مواقع الويب من UCAS. أدمج بين الإبداع في التصميم والقوة في البرمجة باستخدام <b>Laravel</b> و <b>Vue.js</b> لبناء حلول تنافسية.</p>
+  <div class="btns in1" style="animation-delay:.36s"><a href="#projects" class="btn p"><span data-i="hero.work">استعرض أعمالي</span> <span class="arr">←</span></a><a href="#contact" class="btn s" data-i="hero.talk">تحدث معي</a></div>
  </div>
  <div class="vis in1" style="animation-delay:.3s">
-  <div class="im"><img src="img/me.png" alt="فايق أبو مرق"></div>
+  <div class="im"><img src="img/me.png" alt="فايق أبو مرق" data-ia="alt:name"></div>
   <div class="fl a"><i>◆</i>Full-Stack Dev</div>
   <div class="fl b"><i>✓</i>Laravel · Vue.js</div>
  </div>
@@ -183,35 +228,52 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
 </div></div>
 
 <div class="wrap" style="padding-top:60px"><div class="stats rv">
- <div><div class="n" data-n="3">+3</div><p>سنوات من الخبرة</p></div>
- <div><div class="n" data-n="7">+7</div><p>مشاريع ناجحة</p></div>
- <div><div class="n">UCAS</div><p>خريج الكلية الجامعية للعلوم التطبيقية - غزة</p></div>
+ <div><div class="n" data-n="3">+3</div><p data-i="stat.1">سنوات من الخبرة</p></div>
+ <div><div class="n" data-n="7">+7</div><p data-i="stat.2">مشاريع ناجحة</p></div>
+ <div><div class="n">UCAS</div><p data-i="stat.3">خريج الكلية الجامعية للعلوم التطبيقية - غزة</p></div>
 </div></div>
 
 <section id="projects"><div class="wrap">
- <div class="sh rv"><div><small>المشاريع</small><h2>أعمال نفخر بها</h2></div><div><p style="margin-bottom:8px">شاهد جولة سريعة بالفيديو لأحدث مشاريعي الرقمية</p><a href="https://www.youtube.com/@karizma_fayeq" target="_blank">مشاهدة المزيد على اليوتيوب ↗</a></div></div>
- <div class="showcase rv" id="showcase">
- <div class="tabs">
-  <button class="tab" type="button"><span class="nm">01</span><b>متجر دراجات هوائية احترافي</b><small>LARAVEL · FULL STACK</small><span class="bar"><i></i></span></button>
-  <button class="tab" type="button"><span class="nm">02</span><b>منصة مختبر أسنان رقمي</b><small>LARAVEL · FULL STACK</small><span class="bar"><i></i></span></button>
-  <button class="tab" type="button"><span class="nm">03</span><b>نظام إدارة متاجر الإلكترونيات</b><small>LARAVEL · FULL STACK</small><span class="bar"><i></i></span></button>
+ <div class="sh rv"><div><small data-i="pr.small">المشاريع</small><h2 data-i="pr.h2">أعمال نفخر بها</h2></div><div><p class="cnt" style="display:flex"><b>3</b> <span data-i="pr.cnt">مشاريع مختارة، والمزيد على يوتيوب</span></p><a href="https://www.youtube.com/@karizma_fayeq" target="_blank" rel="noopener" data-i="pr.yt">مشاهدة المزيد على اليوتيوب ↗</a></div></div>
+ <div class="pg">
+  <article class="pc rv">
+   <a class="ph" href="https://youtu.be/Uxrzp5DU2Ys" target="_blank" rel="noopener">
+    <span class="bb"><i></i><i></i><i></i><em>xbike.test</em></span>
+    <span class="shot"><img src="img/x-bike.png" alt="متجر دراجات هوائية" data-ia="alt:alt1"></span>
+    <span class="num">01</span>
+    <span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i="s.play">شاهد الفيديو</span></span></a>
+   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3 data-i="s1.h">متجر دراجات هوائية احترافي</h3><p data-i="s1.p">نظام متكامل لبيع الدراجات يشمل عرض المنتجات، سلة تسوق ذكية، وتتبع حالة الطلبات، مع لوحة تحكم إدارية شاملة لإدارة المخزون والعمليات.</p>
+   <div class="row"><a class="btn p" href="Projects/project1.html"><span data-i="s.details">شاهد تفاصيل المشروع</span> <span class="arr">←</span></a><a class="btn s" href="https://youtu.be/Uxrzp5DU2Ys" target="_blank" rel="noopener" data-i="s.video">▶ شاهد الفيديو</a></div></div>
+  </article>
+  <article class="pc rv" style="transition-delay:.1s">
+   <a class="ph" href="https://youtu.be/PBfGGffE7VU" target="_blank" rel="noopener">
+    <span class="bb"><i></i><i></i><i></i><em>lazord.test</em></span>
+    <span class="shot"><img src="img/laz.png" onerror="this.src='https://img.youtube.com/vi/PBfGGffE7VU/hqdefault.jpg'" alt="مختبر أسنان رقمي" data-ia="alt:alt2"></span>
+    <span class="num">02</span>
+    <span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i="s.play">شاهد الفيديو</span></span></a>
+   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3 data-i="s2.h">منصة مختبر أسنان رقمي</h3><p data-i="s2.p">مشروع "لازورد" لإدارة الخدمات الطبية، يتيح تتبع حالات التركيبات السنية بين الفنيين والعملاء، مع قسم مدونة ديناميكي للمحتوى التعليمي.</p>
+   <div class="row"><a class="btn p" href="Projects/project2.html"><span data-i="s.details">شاهد تفاصيل المشروع</span> <span class="arr">←</span></a><a class="btn s" href="https://youtu.be/PBfGGffE7VU" target="_blank" rel="noopener" data-i="s.video">▶ شاهد الفيديو</a></div></div>
+  </article>
+  <article class="pc rv">
+   <a class="ph" href="https://youtu.be/cC4Ci9wKpaY" target="_blank" rel="noopener">
+    <span class="bb"><i></i><i></i><i></i><em>store.test</em></span>
+    <span class="shot"><img src="img/store.png" onerror="this.src='https://img.youtube.com/vi/cC4Ci9wKpaY/hqdefault.jpg'" alt="متجر أجهزة Backend" data-ia="alt:alt3"></span>
+    <span class="num">03</span>
+    <span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i="s.play">شاهد الفيديو</span></span></a>
+   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3 data-i="s3.h">نظام إدارة متاجر الإلكترونيات</h3><p data-i="s3.p">تطبيق يركز على بنية الـ Backend، يدعم ميزات العروض السريعة (Flash Sales) وتقييمات العملاء، مع عرض مفصل لعلاقات قواعد البيانات والتحكم فيها.</p>
+   <div class="row"><a class="btn p" href="Projects/project3.html"><span data-i="s.details">شاهد تفاصيل المشروع</span> <span class="arr">←</span></a><a class="btn s" href="https://youtu.be/cC4Ci9wKpaY" target="_blank" rel="noopener" data-i="s.video">▶ شاهد الفيديو</a></div></div>
+  </article>
+  <a class="pc mc rv" style="transition-delay:.2s" href="https://www.youtube.com/@karizma_fayeq" target="_blank" rel="noopener">
+   <div class="yt"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.2 3z"/></svg></div>
+   <h3 data-i="pr.more.h">والمزيد من الأعمال</h3>
+   <p data-i="pr.more.p">هذه مجرد مختارات. شاهد باقي المشاريع وعروضها الكاملة على قناتي في يوتيوب.</p>
+   <span class="btn p"><span data-i="pr.more.b">زيارة القناة</span> <span class="arr">↗</span></span>
+  </a>
  </div>
- <div class="stage">
-  <article class="slide"><a class="ph" href="https://youtu.be/Uxrzp5DU2Ys" target="_blank"><img src="img/x-bike.png" alt="متجر دراجات هوائية"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد الفيديو</span></a>
-   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3>متجر دراجات هوائية احترافي</h3><p>نظام متكامل لبيع الدراجات يشمل عرض المنتجات، سلة تسوق ذكية، وتتبع حالة الطلبات، مع لوحة تحكم إدارية شاملة لإدارة المخزون والعمليات.</p>
-   <div class="row"><a class="btn p" href="Projects/project1.html">شاهد تفاصيل المشروع <span>←</span></a><a class="btn s" href="https://youtu.be/Uxrzp5DU2Ys" target="_blank">▶ شاهد الفيديو</a></div></div></article>
-  <article class="slide"><a class="ph" href="https://youtu.be/PBfGGffE7VU" target="_blank"><img src="img/laz.png" onerror="this.src='https://img.youtube.com/vi/PBfGGffE7VU/hqdefault.jpg'" alt="مختبر أسنان رقمي"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد الفيديو</span></a>
-   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3>منصة مختبر أسنان رقمي</h3><p>مشروع "لازورد" لإدارة الخدمات الطبية، يتيح تتبع حالات التركيبات السنية بين الفنيين والعملاء، مع قسم مدونة ديناميكي للمحتوى التعليمي.</p>
-   <div class="row"><a class="btn p" href="Projects/project2.html">شاهد تفاصيل المشروع <span>←</span></a><a class="btn s" href="https://youtu.be/PBfGGffE7VU" target="_blank">▶ شاهد الفيديو</a></div></div></article>
-  <article class="slide"><a class="ph" href="https://youtu.be/cC4Ci9wKpaY" target="_blank"><img src="img/store.png" onerror="this.src='https://img.youtube.com/vi/cC4Ci9wKpaY/hqdefault.jpg'" alt="متجر أجهزة Backend"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد الفيديو</span></a>
-   <div class="info"><div class="tgs"><span>Backend</span><span>Laravel</span><span>Full Stack</span></div><h3>نظام إدارة متاجر الإلكترونيات</h3><p>تطبيق يركز على بنية الـ Backend، يدعم ميزات العروض السريعة (Flash Sales) وتقييمات العملاء، مع عرض مفصل لعلاقات قواعد البيانات والتحكم فيها.</p>
-   <div class="row"><a class="btn p" href="Projects/project3.html">شاهد تفاصيل المشروع <span>←</span></a><a class="btn s" href="https://youtu.be/cC4Ci9wKpaY" target="_blank">▶ شاهد الفيديو</a></div></div></article>
- </div>
-</div>
 </div></section>
 
 <section id="skills" style="padding-top:0"><div class="wrap">
- <div class="sh rv"><div><small>المهارات</small><h2>أدواتي في البناء</h2></div></div>
+ <div class="sh rv"><div><small data-i="sk.small">المهارات</small><h2 data-i="sk.h2">أدواتي في البناء</h2></div></div>
  <div class="sg">
   <div class="sc rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Frontend</h3><div class="t"><span>Vue.js</span><span>JavaScript</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div>
   <div class="sc rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Backend</h3><div class="t"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST API</span></div></div>
@@ -220,46 +282,88 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
  </div>
 </div></section>
 
-<section id="services" class="why"><div class="wrap">
- <div class="sh rv"><div><small>الخدمات</small><h2>لماذا تختارني</h2></div></div>
+<section id="services" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><small data-i="sv.small">الخدمات</small><h2 data-i="sv.h2">ماذا أقدّم لك</h2></div><p data-i="sv.p">حلول رقمية متكاملة، من الفكرة حتى الإطلاق وما بعده</p></div>
+ <div class="svs">
+  <div class="sv rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 data-i="sv1.h">تطوير مواقع ومتاجر إلكترونية</h3><p data-i="sv1.p">مواقع تعريفية ومتاجر ومنصات مخصصة ببنية Laravel قوية وواجهات Vue.js سريعة.</p><div class="t"><span>Laravel</span><span>Vue.js</span><span>MySQL</span></div></div>
+  <div class="sv rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.5 1.5"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-i="sv2.h">تصميم واجهات وتجربة مستخدم</h3><p data-i="sv2.p">تصاميم Figma نظيفة وعصرية تُبنى حول المستخدم، من النموذج الأولي حتى التنفيذ الكامل.</p><div class="t"><span>Figma</span><span>UI/UX</span><span>Prototype</span></div></div>
+  <div class="sv rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></div><h3 data-i="sv3.h">لوحات تحكم وأنظمة إدارة</h3><p data-i="sv3.p">أنظمة لإدارة المخزون والطلبات والعملاء، مع صلاحيات وتقارير وواجهات API جاهزة للتوسع.</p><div class="t"><span>Dashboard</span><span>REST API</span><span>Roles</span></div></div>
+  <div class="sv rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3 data-i="sv4.h">تحسين وصيانة المواقع</h3><p data-i="sv4.p">رفع سرعة الموقع وتهيئته لمحركات البحث، وإصلاح الأخطاء ودعم مواقع WordPress.</p><div class="t"><span>SEO</span><span>WordPress</span><span>Performance</span></div></div>
+ </div>
+</div></section>
+
+<section id="why" class="why"><div class="wrap">
+ <div class="sh rv"><div><small data-i="why.small">لماذا أنا</small><h2 data-i="why.h2">لماذا تختارني</h2></div></div>
  <div class="wg rv">
-  <div><small>Fast</small><h4>سرعة التحميل</h4><p>كود نظيف ومحسن لضمان تجربة سريعة جداً</p></div>
-  <div><small>Responsive</small><h4>متجاوب كلياً</h4><p>يعمل بجمالية على الموبايل والتابلت والديسكتوب</p></div>
-  <div><small>SEO Ready</small><h4>صديق لمحركات البحث</h4><p>بنية برمجية مهيئة لتصدر نتائج البحث</p></div>
-  <div><small>Support</small><h4>دعم فني مستمر</h4><p>دعم مجاني لفترة لضمان استقرار مشروعك</p></div>
+  <div><small>Fast</small><h4 data-i="w1.h">سرعة التحميل</h4><p data-i="w1.p">كود نظيف ومحسن لضمان تجربة سريعة جداً</p></div>
+  <div><small>Responsive</small><h4 data-i="w2.h">متجاوب كلياً</h4><p data-i="w2.p">يعمل بجمالية على الموبايل والتابلت والديسكتوب</p></div>
+  <div><small>SEO Ready</small><h4 data-i="w3.h">صديق لمحركات البحث</h4><p data-i="w3.p">بنية برمجية مهيئة لتصدر نتائج البحث</p></div>
+  <div><small>Support</small><h4 data-i="w4.h">دعم فني مستمر</h4><p data-i="w4.p">دعم مجاني لفترة لضمان استقرار مشروعك</p></div>
  </div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="cbox rv">
  <div>
-  <h2>لنتعاون معاً</h2>
-  <p class="t">أنا متاح حالياً للمشاريع الجديدة. أرسل لي تفاصيل فكرتك وسأقوم بتحويلها إلى واقع رقمي.</p>
+  <h2 data-i="ct.h2">لنتعاون معاً</h2>
+  <p class="t" data-i="ct.p">أنا متاح حالياً للمشاريع الجديدة. أرسل لي تفاصيل فكرتك وسأقوم بتحويلها إلى واقع رقمي.</p>
   <a class="mail" href="mailto:fayeqabumaraq@gmail.com">✉ fayeqabumaraq@gmail.com</a>
  </div>
  <form action="https://formspree.io/f/mjgjznae" method="POST" id="contact-form">
-  <div class="two"><input type="text" name="name" placeholder="الاسم" required><input type="email" name="email" placeholder="البريد" required></div>
-  <textarea rows="5" name="message" placeholder="أخبرني عن مشروعك القادم..." required></textarea>
+  <div class="two"><input type="text" name="name" placeholder="الاسم" data-ia="placeholder:ph.name" required><input type="email" name="email" placeholder="البريد" data-ia="placeholder:ph.email" required></div>
+  <textarea rows="5" name="message" placeholder="أخبرني عن مشروعك القادم..." data-ia="placeholder:ph.msg" required></textarea>
   <input type="text" name="_gotcha" style="display:none">
-  <button type="submit">إرسال الطلب الآن</button>
+  <button type="submit" data-i="f.send">إرسال الطلب الآن</button>
   <p id="form-status" class="hidden"></p>
  </form>
 </div></div></section>
 
-<footer><div class="logo">فايق<i> أبو مرق</i></div>
+<footer><div class="logo" data-i="logo">فايق<i> أبو مرق</i></div>
  <div class="f"><a href="#">LinkedIn</a><a href="#">Github</a><a href="#">Twitter</a></div>
- بُني بكل حب في غزة - خريج UCAS &copy; 2026</footer>
+ <p data-i="foot">بُني بكل حب في غزة - خريج UCAS &copy; 2026</p></footer>
 
+<script>
+window.I18N={
+ 'title':'Fayeq Abu Maraq | Web Designer & Developer',
+ 'hero.chip':'Available for projects and collaboration',
+ 'hero.h1':'I design &amp; build<br><em>your digital future</em>',
+ 'hero.lead':'I’m Fayeq Abu Maraq, a web development graduate of UCAS. I blend creative design with solid engineering using <b>Laravel</b> and <b>Vue.js</b> to build competitive solutions.',
+ 'hero.work':'View my work','hero.talk':'Talk to me',
+ 'stat.1':'Years of experience','stat.2':'Successful projects','stat.3':'Graduate of the University College of Applied Sciences – Gaza',
+ 'pr.small':'Projects','pr.h2':'Work I’m proud of','pr.p':'Watch a quick video tour of my latest digital projects','pr.yt':'More on YouTube ↗','pr.cnt':'selected projects, more on YouTube','pr.more.h':'And more work','pr.more.p':'These are just highlights. Watch the rest of my projects and full walkthroughs on my YouTube channel.','pr.more.b':'Visit the channel',
+ 's1.h':'Professional bicycle store','s2.h':'Digital dental lab platform','s3.h':'Electronics store management system',
+ 's1.p':'A complete bike-selling system with product listings, a smart shopping cart and order tracking, plus a full admin dashboard for managing inventory and operations.',
+ 's2.p':'The “Lazord” project for managing medical services. It tracks dental restoration cases between technicians and clients, with a dynamic blog section for educational content.',
+ 's3.p':'An application focused on backend architecture, supporting flash sales and customer reviews, with a detailed look at database relationships and how they are controlled.',
+ 's.details':'View project details','s.video':'▶ Watch video','s.play':'Watch video',
+ 'alt1':'Bicycle store','alt2':'Digital dental lab','alt3':'Electronics store',
+ 'sk.small':'Skills','sk.h2':'My building toolkit',
+ 'sv.small':'Services','sv.h2':'What I can build for you','sv.p':'End-to-end digital solutions, from idea to launch and beyond',
+ 'sv1.h':'Website & e-commerce development','sv1.p':'Business websites, online stores and custom platforms built on a solid Laravel backend with fast Vue.js interfaces.',
+ 'sv2.h':'UI / UX design','sv2.p':'Clean, modern Figma designs built around the user, from first prototype through full implementation.',
+ 'sv3.h':'Dashboards & management systems','sv3.p':'Systems for managing inventory, orders and customers, with roles, reports and REST APIs ready to scale.',
+ 'sv4.h':'Optimization & maintenance','sv4.p':'Faster page loads, search-engine setup, bug fixes and WordPress support to keep your site healthy.',
+ 'why.small':'Why me','why.h2':'Why choose me',
+ 'w1.h':'Fast loading','w1.p':'Clean, optimized code for a very fast experience',
+ 'w2.h':'Fully responsive','w2.p':'Looks great on mobile, tablet and desktop',
+ 'w3.h':'Search-engine friendly','w3.p':'A code structure prepared to rank in search results',
+ 'w4.h':'Ongoing support','w4.p':'A free support period after launch to keep your project stable',
+ 'ct.h2':'Let’s work together','ct.p':'I’m currently available for new projects. Send me the details of your idea and I’ll turn it into a digital reality.',
+ 'ph.name':'Name','ph.email':'Email','ph.msg':'Tell me about your next project...'
+};
+</script>
+<script src="site.js"></script>
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const form=$('#contact-form'),st=$('#form-status');
 form.addEventListener('submit',async e=>{
- e.preventDefault();const b=form.querySelector('button');b.disabled=true;b.textContent='جارٍ الإرسال...';
+ e.preventDefault();const b=form.querySelector('button');b.disabled=true;b.textContent=T('f.sending');
  try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-  if(r.ok){st.className='';st.textContent='تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.';form.reset()}
-  else{const d=await r.json().catch(()=>({}));st.className='err';st.textContent=d.errors?d.errors.map(x=>x.message).join(', '):'عذراً! حدث خطأ أثناء إرسال رسالتك.'}
- }catch(_){st.className='err';st.textContent='عذراً! حدث خطأ في الاتصال.'}
- b.disabled=false;b.textContent='إرسال الطلب الآن';
+  if(r.ok){st.className='';st.textContent=T('f.ok');form.reset()}
+  else{const d=await r.json().catch(()=>({}));st.className='err';st.textContent=d.errors?d.errors.map(x=>x.message).join(', '):T('f.err')}
+ }catch(_){st.className='err';st.textContent=T('f.net')}
+ b.disabled=false;b.textContent=T('f.send');
 });
+document.addEventListener('langchange',()=>{st.className='hidden';st.textContent=''});
 const menu=$('#menu');$('#open').onclick=()=>menu.classList.add('open');$('#close').onclick=()=>menu.classList.remove('open');
 $$('#menu a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
 const count=el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);el.textContent='+'+Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
@@ -271,10 +375,6 @@ addEventListener('scroll',()=>{
  let c=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s});
  links.forEach((l,i)=>l.classList.toggle('on',secs[i]===c));
 },{passive:true});
-const sc=$('#showcase'),tabs=$$('.tab'),slides=$$('.slide');let cur=0;
-function go(i){cur=i;tabs.forEach(t=>t.classList.remove('on'));void sc.offsetWidth;tabs[i].classList.add('on');slides.forEach((x,k)=>x.classList.toggle('on',k===i))}
-tabs.forEach((t,i)=>{t.onclick=()=>go(i);t.querySelector('i').addEventListener('animationend',()=>go((cur+1)%tabs.length))});
-go(0);new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sc.classList.add('run');go(0);o.disconnect()}},{threshold:.4}).observe(sc);
 </script>
 </body>
 </html>
