@@ -13,7 +13,7 @@
 :root{
  --bg:#F7F3EC;--bg2:#EFE8DB;--card:#FFFDF9;--ink:#2B2620;--mute:#6E665A;
  --gold:#A8803F;--gold-d:#8A6A2F;--on-gold:#FFFDF9;--gold2:rgba(168,128,63,.12);--gold-line:rgba(168,128,63,.3);
- --line:rgba(43,38,32,.10);--ok:#5E8B5A;--glass:rgba(255,253,249,.82);--shot-bg:#ECE3D0;
+ --line:rgba(43,38,32,.10);--ok:#5E8B5A;--sage:#56724A;--sage-bg:rgba(86,114,74,.14);--glass:rgba(255,253,249,.82);--shot-bg:#ECE3D0;
  --hero-a:rgba(168,128,63,.16);--hero-b:rgba(168,128,63,.07);--glow:rgba(138,106,47,.4);
  --btn-sh:rgba(138,106,47,.55);--btn-sh-h:rgba(43,38,32,.4);
  --cb-bg:#2B2620;--cb-fg:#F7F3EC;--cb-mute:rgba(247,243,236,.76);--cb-field:rgba(247,243,236,.08);--cb-field-f:rgba(247,243,236,.14);
@@ -24,7 +24,7 @@
 :root[data-theme=dark]{
  --bg:#0a0a0b;--bg2:#1a1a1e;--card:#131316;--ink:#f5efe4;--mute:#9b958a;
  --gold:#d4af6a;--gold-d:#d4af6a;--on-gold:#0a0a0b;--gold2:rgba(212,175,106,.12);--gold-line:rgba(212,175,106,.25);
- --line:rgba(255,255,255,.09);--ok:#10b981;--glass:rgba(19,19,22,.8);--shot-bg:#1a1a1e;
+ --line:rgba(255,255,255,.09);--ok:#10b981;--sage:#9DBB87;--sage-bg:rgba(157,187,135,.14);--glass:rgba(19,19,22,.8);--shot-bg:#1a1a1e;
  --hero-a:rgba(212,175,106,.16);--hero-b:rgba(212,175,106,.06);--glow:rgba(212,175,106,.35);
  --btn-sh:rgba(212,175,106,.7);--btn-sh-h:rgba(212,175,106,.6);
  --cb-bg:#d4af6a;--cb-fg:#0a0a0b;--cb-mute:rgba(10,10,11,.75);--cb-field:rgba(10,10,11,.07);--cb-field-f:rgba(10,10,11,.12);
@@ -81,13 +81,16 @@ h1 em::after{content:"";position:absolute;right:0;left:0;bottom:2px;height:.16em
 .btn.s{background:transparent;border:1px solid var(--line)}.btn.s:hover{border-color:var(--gold);color:var(--gold-d)}
 .in1{opacity:0;transform:translateY(26px);animation:in .9s var(--ease) forwards}
 @keyframes in{to{opacity:1;transform:none}}
-.vis{position:relative;justify-self:center;width:min(420px,88%)}
-.vis .im{aspect-ratio:4/5;border-radius:36px;overflow:hidden;background:var(--gold2);box-shadow:0 40px 70px -30px var(--glow);border:6px solid var(--card)}
+.vis{position:relative;isolation:isolate;justify-self:center;width:min(420px,88%)}
+.vis::before{content:"";position:absolute;inset:20px -20px -20px 20px;border:2px solid var(--gold-line);border-radius:50% 50% 36px 36px / 38% 38% 36px 36px;z-index:-1}
+.vis .im{aspect-ratio:4/5;border-radius:50% 50% 36px 36px / 38% 38% 36px 36px;overflow:hidden;background:var(--gold2);box-shadow:0 40px 70px -30px var(--glow);border:6px solid var(--card)}
 .vis img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.vis:hover img{transform:scale(1.05)}
 .fl{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:var(--sh);font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;animation:fy 6s ease-in-out infinite}
 .fl i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;background:var(--gold2);color:var(--gold-d)}
 .fl.a{top:40px;inset-inline-start:-34px}
-.fl.b{bottom:50px;inset-inline-end:-34px;animation-delay:-3s}
+.fl.b{bottom:50px;inset-inline-end:-34px;animation-delay:-3s}.fl.b i{background:var(--sage-bg);color:var(--sage)}
+.fl span{display:flex;flex-direction:column;line-height:1.35}.fl small{font-weight:500;color:var(--mute);font-size:11px}
+.edu{display:flex;align-items:center;gap:10px;margin-top:26px;color:var(--mute);font-size:14px}.edu svg{flex:none;color:var(--gold-d)}
 @keyframes fy{50%{transform:translateY(-8px)}}
 
 /* strip */
@@ -159,12 +162,20 @@ section{padding:110px 0}
 .sv p{color:var(--mute);font-size:15px}
 .sv div.t{margin-top:6px}
 
+/* process */
+.stps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.stps::before{content:"";position:absolute;top:28px;inset-inline:12.5%;border-top:2px dashed var(--gold-line)}
+.stp{position:relative;text-align:center}
+.stp .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:var(--card);border:2px solid var(--gold);color:var(--gold-d);font-weight:700;position:relative;z-index:1;box-shadow:0 0 0 8px var(--bg)}
+.stp:last-child .dot{background:var(--gold-d);color:var(--on-gold)}
+.stp h4{font-size:19px;margin-bottom:6px}.stp p{color:var(--mute);font-size:14px;max-width:240px;margin:0 auto}
+
 /* why */
 .why{background:var(--card);border-block:1px solid var(--line)}
 .wg{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
 .wg>div{position:relative;padding-top:22px;border-top:2px solid var(--line);transition:border-color .4s}
 .wg>div:hover{border-color:var(--gold)}
-.wg small{font-weight:700;color:var(--gold-d);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.wg small{font-weight:700;color:var(--sage);font-size:13px;letter-spacing:1px;text-transform:uppercase}
 .wg h4{font-size:20px;margin:6px 0}.wg p{color:var(--mute);font-size:14px}
 
 /* contact */
@@ -181,9 +192,14 @@ input:focus,textarea:focus{border-color:var(--cb-accent);background:var(--cb-fie
 form button{cursor:pointer;border:0;background:var(--cb-btn);color:var(--cb-btn-fg);font:600 16px 'IBM Plex Sans Arabic',sans-serif;padding:17px;border-radius:99px;transition:.35s var(--ease)}
 form button:hover{background:var(--cb-btn-h);color:var(--cb-btn-hfg)}form button:disabled{opacity:.6;cursor:wait}
 #form-status{text-align:center;font-size:14px;font-weight:500;color:var(--cb-ok)}#form-status.hidden{display:none}#form-status.err{color:var(--cb-err)}
-footer{padding:44px 0;text-align:center;color:var(--mute);font-size:13px}
-footer .logo{color:var(--ink);margin-bottom:12px}
-footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-weight:500}footer .f a:hover{color:var(--gold-d)}
+footer{border-top:1px solid var(--line);padding:56px 0 28px;color:var(--mute);font-size:14px}
+.fg3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;text-align:start}
+footer .logo{display:inline-block;color:var(--ink);margin-bottom:10px}
+footer .ft{max-width:320px}
+footer h5{color:var(--ink);font-size:15px;margin-bottom:10px}
+footer .fg3 a{display:block;padding:3px 0;transition:.25s}footer .fg3 a:hover{color:var(--gold-d)}
+footer .soc{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}footer .soc a{display:inline-block}
+footer .copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:13px}
 
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){
@@ -194,6 +210,8 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
  .pc{flex:0 0 84%;max-width:460px;scroll-snap-align:center;scroll-snap-stop:always;transition:border-color .35s,box-shadow .35s;will-change:transform,opacity}
  .pc:hover{transform:none;border-color:var(--line)}.pc.is-c{border-color:var(--gold)}
  .pc .info{padding:22px}.pbar{display:block;margin-inline:8%}
+ .stps{grid-template-columns:1fr;gap:26px}.stps::before{inset-inline:auto;inset-inline-start:27px;top:28px;bottom:28px;border-top:0;border-inline-start:2px dashed var(--gold-line)}.stp{display:grid;grid-template-columns:56px 1fr;column-gap:18px;text-align:start;align-items:center}.stp .dot{margin:0;grid-row:span 2}.stp p{margin:0;max-width:none}
+ .fg3{grid-template-columns:1fr 1fr}.fg3>div:first-child{grid-column:1/-1}
  .sg,.wg{grid-template-columns:1fr 1fr}.svs{grid-template-columns:1fr}.stats>div{padding:26px 6px}.cbox{gap:36px;border-radius:30px}section{padding:76px 0}#home{padding-top:120px}
 }
 @media(max-width:560px){.sg,.wg{grid-template-columns:1fr}.sv{grid-template-columns:1fr;padding:26px}.sv .ic{grid-row:auto}}
@@ -220,11 +238,12 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
   <h1 class="in1" style="animation-delay:.12s" data-i="hero.h1">أصمم وأطور<br><em>مستقبلك الرقمي</em></h1>
   <p class="lead in1" style="animation-delay:.24s" data-i="hero.lead">أنا فايق أبو مرق، خريج تطوير مواقع الويب من UCAS. أدمج بين الإبداع في التصميم والقوة في البرمجة باستخدام <b>Laravel</b> و <b>Vue.js</b> لبناء حلول تنافسية.</p>
   <div class="btns in1" style="animation-delay:.36s"><a href="#projects" class="btn p"><span data-i="hero.work">استعرض أعمالي</span> <span class="arr">←</span></a><a href="#contact" class="btn s" data-i="hero.talk">تحدث معي</a></div>
+  <p class="edu in1" style="animation-delay:.48s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span data-i="hero.edu">خريج الكلية الجامعية للعلوم التطبيقية (UCAS) – غزة</span></p>
  </div>
  <div class="vis in1" style="animation-delay:.3s">
   <div class="im"><img src="img/me.png" alt="فايق أبو مرق" data-ia="alt:name"></div>
-  <div class="fl a"><i>◆</i>Full-Stack Dev</div>
-  <div class="fl b"><i>✓</i>Laravel · Vue.js</div>
+  <div class="fl a"><i>◆</i><span>Full-Stack Dev<small data-i="fl.a">+7 مشاريع منجزة</small></span></div>
+  <div class="fl b"><i>✓</i><span>Laravel · Vue.js<small data-i="fl.b">بنية قوية وواجهة سريعة</small></span></div>
  </div>
 </div></header>
 
@@ -236,7 +255,7 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
 <div class="wrap" style="padding-top:60px"><div class="stats rv">
  <div><div class="n" data-n="3">+3</div><p data-i="stat.1">سنوات من الخبرة</p></div>
  <div><div class="n" data-n="7">+7</div><p data-i="stat.2">مشاريع ناجحة</p></div>
- <div><div class="n">UCAS</div><p data-i="stat.3">خريج الكلية الجامعية للعلوم التطبيقية - غزة</p></div>
+ <div><div class="n" data-n="10">+10</div><p data-i="stat.3">تقنية وأداة أعمل بها</p></div>
 </div></div>
 
 <section id="projects"><div class="wrap">
@@ -282,20 +301,30 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
 <section id="skills" style="padding-top:0"><div class="wrap">
  <div class="sh rv"><div><small data-i="sk.small">المهارات</small><h2 data-i="sk.h2">أدواتي في البناء</h2></div></div>
  <div class="sg">
-  <div class="sc rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Frontend</h3><div class="t"><span>Vue.js</span><span>JavaScript</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div>
-  <div class="sc rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Backend</h3><div class="t"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST API</span></div></div>
-  <div class="sc rv" style="transition-delay:.2s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.5 1.5"/></svg></div><h3>Design</h3><div class="t"><span>Figma</span><span>Adobe XD</span><span>Photoshop</span></div></div>
-  <div class="sc rv" style="transition-delay:.3s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Extra</h3><div class="t"><span>WordPress</span><span>SEO</span><span>Marketing</span></div></div>
+  <div class="sc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Frontend</h3><div class="t"><span>Vue.js</span><span>JavaScript</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div>
+  <div class="sc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Backend</h3><div class="t"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST API</span></div></div>
+  <div class="sc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.5 1.5"/></svg></div><h3>Design</h3><div class="t"><span>Figma</span><span>Adobe XD</span><span>Photoshop</span></div></div>
+  <div class="sc"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Extra</h3><div class="t"><span>WordPress</span><span>SEO</span><span>Marketing</span></div></div>
  </div>
 </div></section>
 
 <section id="services" style="padding-top:0"><div class="wrap">
  <div class="sh rv"><div><small data-i="sv.small">الخدمات</small><h2 data-i="sv.h2">ماذا أقدّم لك</h2></div><p data-i="sv.p">حلول رقمية متكاملة، من الفكرة حتى الإطلاق وما بعده</p></div>
  <div class="svs">
-  <div class="sv rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 data-i="sv1.h">تطوير مواقع ومتاجر إلكترونية</h3><p data-i="sv1.p">مواقع تعريفية ومتاجر ومنصات مخصصة ببنية Laravel قوية وواجهات Vue.js سريعة.</p><div class="t"><span>Laravel</span><span>Vue.js</span><span>MySQL</span></div></div>
-  <div class="sv rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.5 1.5"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-i="sv2.h">تصميم واجهات وتجربة مستخدم</h3><p data-i="sv2.p">تصاميم Figma نظيفة وعصرية تُبنى حول المستخدم، من النموذج الأولي حتى التنفيذ الكامل.</p><div class="t"><span>Figma</span><span>UI/UX</span><span>Prototype</span></div></div>
-  <div class="sv rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></div><h3 data-i="sv3.h">لوحات تحكم وأنظمة إدارة</h3><p data-i="sv3.p">أنظمة لإدارة المخزون والطلبات والعملاء، مع صلاحيات وتقارير وواجهات API جاهزة للتوسع.</p><div class="t"><span>Dashboard</span><span>REST API</span><span>Roles</span></div></div>
-  <div class="sv rv" style="transition-delay:.1s"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3 data-i="sv4.h">تحسين وصيانة المواقع</h3><p data-i="sv4.p">رفع سرعة الموقع وتهيئته لمحركات البحث، وإصلاح الأخطاء ودعم مواقع WordPress.</p><div class="t"><span>SEO</span><span>WordPress</span><span>Performance</span></div></div>
+  <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3 data-i="sv1.h">تطوير مواقع ومتاجر إلكترونية</h3><p data-i="sv1.p">مواقع تعريفية ومتاجر ومنصات مخصصة ببنية Laravel قوية وواجهات Vue.js سريعة.</p><div class="t"><span>Laravel</span><span>Vue.js</span><span>MySQL</span></div></div>
+  <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.5 1.5"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-i="sv2.h">تصميم واجهات وتجربة مستخدم</h3><p data-i="sv2.p">تصاميم Figma نظيفة وعصرية تُبنى حول المستخدم، من النموذج الأولي حتى التنفيذ الكامل.</p><div class="t"><span>Figma</span><span>UI/UX</span><span>Prototype</span></div></div>
+  <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></div><h3 data-i="sv3.h">لوحات تحكم وأنظمة إدارة</h3><p data-i="sv3.p">أنظمة لإدارة المخزون والطلبات والعملاء، مع صلاحيات وتقارير وواجهات API جاهزة للتوسع.</p><div class="t"><span>Dashboard</span><span>REST API</span><span>Roles</span></div></div>
+  <div class="sv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3 data-i="sv4.h">تحسين وصيانة المواقع</h3><p data-i="sv4.p">رفع سرعة الموقع وتهيئته لمحركات البحث، وإصلاح الأخطاء ودعم مواقع WordPress.</p><div class="t"><span>SEO</span><span>WordPress</span><span>Performance</span></div></div>
+ </div>
+</div></section>
+
+<section id="process" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><small data-i="prc.small">طريقة العمل</small><h2 data-i="prc.h2">كيف نشتغل مع بعض</h2></div><p data-i="prc.p">أربع خطوات واضحة من أول مكالمة حتى الإطلاق</p></div>
+ <div class="stps rv">
+  <div class="stp"><div class="dot">01</div><h4 data-i="prc1.h">الاستكشاف</h4><p data-i="prc1.p">نفهم فكرتك وأهدافك وجمهورك قبل أي تصميم.</p></div>
+  <div class="stp"><div class="dot">02</div><h4 data-i="prc2.h">التصميم</h4><p data-i="prc2.p">نموذج Figma توافق عليه قبل كتابة أي سطر كود.</p></div>
+  <div class="stp"><div class="dot">03</div><h4 data-i="prc3.h">التطوير</h4><p data-i="prc3.p">بناء بـ Laravel وVue.js مع مراجعات دورية معك.</p></div>
+  <div class="stp"><div class="dot">04</div><h4 data-i="prc4.h">التسليم والدعم</h4><p data-i="prc4.p">إطلاق المشروع وشرح استخدامه ودعم فني بعد التسليم.</p></div>
  </div>
 </div></section>
 
@@ -324,9 +353,11 @@ footer .f{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-w
  </form>
 </div></div></section>
 
-<footer><div class="logo" data-i="logo">فايق<i> أبو مرق</i></div>
- <div class="f"><a href="#">LinkedIn</a><a href="#">Github</a><a href="#">Twitter</a></div>
- <p data-i="foot">بُني بكل حب في غزة - خريج UCAS &copy; 2026</p></footer>
+<footer><div class="wrap fg3">
+ <div><div class="logo" data-i="logo">فايق<i> أبو مرق</i></div><p class="ft" data-i="foot.tag">مصمم ومطور مواقع ويب من غزة، أبني حلولاً رقمية بـ Laravel وVue.js.</p></div>
+ <div><h5 data-i="foot.links">روابط سريعة</h5><a href="#home" data-i="nav.home">الرئيسية</a><a href="#skills" data-i="nav.skills">المهارات</a><a href="#projects" data-i="nav.projects">المشاريع</a><a href="#services" data-i="nav.services">الخدمات</a><a href="#contact" data-i="nav.contact">تواصل معي</a></div>
+ <div><h5 data-i="foot.contact">تواصل</h5><a href="mailto:fayeqabumaraq@gmail.com" dir="ltr" style="text-align:start">fayeqabumaraq@gmail.com</a><div class="soc"><a href="#">LinkedIn</a><a href="#">Github</a><a href="#">Twitter</a></div></div>
+</div><p class="copy wrap" data-i="foot">بُني بكل حب في غزة - خريج UCAS &copy; 2026</p></footer>
 
 <script>
 window.I18N={
@@ -335,7 +366,7 @@ window.I18N={
  'hero.h1':'I design &amp; build<br><em>your digital future</em>',
  'hero.lead':'I’m Fayeq Abu Maraq, a web development graduate of UCAS. I blend creative design with solid engineering using <b>Laravel</b> and <b>Vue.js</b> to build competitive solutions.',
  'hero.work':'View my work','hero.talk':'Talk to me',
- 'stat.1':'Years of experience','stat.2':'Successful projects','stat.3':'Graduate of the University College of Applied Sciences – Gaza',
+ 'stat.1':'Years of experience','stat.2':'Successful projects','stat.3':'Technologies and tools I work with',
  'pr.small':'Projects','pr.h2':'Work I’m proud of','pr.p':'Watch a quick video tour of my latest digital projects','pr.yt':'More on YouTube ↗','pr.cnt':'selected projects, more on YouTube','pr.more.h':'And more work','pr.more.p':'These are just highlights. Watch the rest of my projects and full walkthroughs on my YouTube channel.','pr.more.b':'Visit the channel',
  's1.h':'Professional bicycle store','s2.h':'Digital dental lab platform','s3.h':'Electronics store management system',
  's1.p':'A complete bike-selling system with product listings, a smart shopping cart and order tracking, plus a full admin dashboard for managing inventory and operations.',
@@ -349,6 +380,14 @@ window.I18N={
  'sv2.h':'UI / UX design','sv2.p':'Clean, modern Figma designs built around the user, from first prototype through full implementation.',
  'sv3.h':'Dashboards & management systems','sv3.p':'Systems for managing inventory, orders and customers, with roles, reports and REST APIs ready to scale.',
  'sv4.h':'Optimization & maintenance','sv4.p':'Faster page loads, search-engine setup, bug fixes and WordPress support to keep your site healthy.',
+ 'fl.a':'7+ projects delivered','fl.b':'Solid backend, fast interface',
+ 'hero.edu':'Graduate of the University College of Applied Sciences (UCAS) – Gaza',
+ 'prc.small':'Process','prc.h2':'How we work together','prc.p':'Four clear steps, from the first call to launch',
+ 'prc1.h':'Discovery','prc1.p':'We understand your idea, goals and audience before any design.',
+ 'prc2.h':'Design','prc2.p':'A Figma prototype you approve before a single line of code.',
+ 'prc3.h':'Development','prc3.p':'Built with Laravel and Vue.js, with regular reviews together.',
+ 'prc4.h':'Delivery & support','prc4.p':'Launch, a walkthrough of how to use it, and support afterwards.',
+ 'foot.tag':'Web designer and developer from Gaza, building digital solutions with Laravel and Vue.js.','foot.links':'Quick links','foot.contact':'Get in touch',
  'why.small':'Why me','why.h2':'Why choose me',
  'w1.h':'Fast loading','w1.p':'Clean, optimized code for a very fast experience',
  'w2.h':'Fully responsive','w2.p':'Looks great on mobile, tablet and desktop',
